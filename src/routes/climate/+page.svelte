@@ -191,7 +191,7 @@
 	let pulses = $state<Record<string, Pulse>>({});
 	let intro = $state<HTMLElement>();
 	let wordmark: HTMLElement;
-	let shoutBar: HTMLElement;
+	let shoutBar = $state<HTMLElement>();
 	let messageField: HTMLTextAreaElement;
 	let room: ReturnType<typeof connectClimateRoom> | undefined;
 	let reloadWall: (() => void) | undefined;
@@ -1212,6 +1212,7 @@
 					}}
 					paused={motionPaused}
 					avoid={[intro]}
+					under={shoutBar}
 				/>
 
 				<form class="shout" method="POST" action="?/contribute" use:enhance={submit('contribute')}>
@@ -1901,10 +1902,11 @@
 		transform: translateX(3px);
 	}
 
-	/* The thought field spans the intro and the open stage, edge to edge. */
+	/* The thought field spans the intro, the open stage and the shout bar, edge to edge. The bar
+	   floats over its foot, so a thought drifting low slides behind the glass instead of being cut. */
 	.scene-content > :global(.field) {
 		z-index: 3;
-		grid-row: 1 / 3;
+		grid-row: 1 / 4;
 		grid-column: 1;
 		margin-inline: calc(-1 * var(--pad-x));
 		margin-top: calc(-1 * clamp(1.1rem, 4vh, 3.2rem));
@@ -1932,6 +1934,8 @@
 		position: relative;
 		z-index: 5;
 		grid-row: 3;
+		/* Explicit, or auto-placement would push it into a new column beside the field. */
+		grid-column: 1;
 		min-width: 0;
 		padding-top: clamp(0.4rem, 1.5vh, 1rem);
 	}
@@ -2561,10 +2565,10 @@
 			);
 		}
 		.intro h1 {
-			font-size: clamp(2.2rem, 10vw, 3.4rem);
+			font-size: clamp(1.9rem, 8.4vw, 2.75rem);
 		}
 		.deck {
-			font-size: 0.95rem;
+			font-size: 0.9rem;
 		}
 		.bar {
 			--bar-h: 3.5rem;

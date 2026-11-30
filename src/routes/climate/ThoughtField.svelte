@@ -64,6 +64,11 @@
 		pulses: Record<string, Pulse>;
 		paused: boolean;
 		avoid?: (HTMLElement | undefined)[];
+		/**
+		 * The shout bar, floating over the bottom of the field. Thoughts rest above it but may slide
+		 * behind it (blurred by its glass) instead of being cut off at a hard edge.
+		 */
+		under?: HTMLElement;
 		/** Reports the camera offset so the page can move the backdrop with parallax. */
 		oncamera?: (x: number) => void;
 		/** How far the canvas pans each way: as far as the backdrop image can travel. */
@@ -94,6 +99,7 @@
 		pulses,
 		paused,
 		avoid = [],
+		under,
 		oncamera,
 		cameraLimit = Infinity,
 		flow = 0,
@@ -201,6 +207,11 @@
 	let field: HTMLDivElement;
 	let width = $state(0);
 	let height = $state(0);
+	// Pixels at the bottom of the field covered by the shout bar: thoughts rest above them.
+	let floor = $state(0);
+	// Pixels of field below the shout bar's lower edge: thoughts fade out by there.
+	let belowBar = $state(0);
+	const restHeight = $derived(Math.max(0, height - floor));
 	let active = $state<string[]>([]);
 	let fresh = $state<Record<string, true>>({});
 	// The thought whose remove button is waiting for a second, confirming click.
@@ -236,7 +247,7 @@
 		const box = field.getBoundingClientRect();
 		const below = intro.getBoundingClientRect().bottom - box.top;
 		threadTop = Math.max(16, Math.round(below + 12));
-		threadCover = innerWidth > 640 && box.height - threadTop - 16 < COVER_BELOW;
+		threadCover = innerWidth > 640 && box.height - floor - threadTop - 16 < COVER_BELOW;
 	}
 
 	function openThread(id: string) {
@@ -245,6 +256,14 @@
 		openId = id;
 		requestAnimationFrame(measureAvoid);
 	}
+
+	// The shout bar's share of the field changes with the window and the on-screen keyboard.
+	$effect(() => {
+		void width;
+		void height;
+		void under;
+		untrack(measureAvoid);
+	});
 
 	// Re-place an open thread when the window is resized.
 	$effect(() => {
@@ -309,7 +328,7 @@
 
 	const still = $derived(paused || prefersReducedMotion.current);
 	const capacity = $derived(
-		Math.min(entries.length, Math.max(4, Math.min(10, Math.round((width * height) / 105_000))))
+		Math.min(entries.length, Math.max(4, Math.min(10, Math.round((width * restHeight) / 105_000))))
 	);
 
 	const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -335,6 +354,10 @@
 				h: rect.height + padY * 2
 			};
 		};
+		// Thoughts rest a little above the bar, so their buttons stay clear of it.
+		const bar = under?.getBoundingClientRect();
+		floor = bar ? Math.max(0, Math.round(origin.bottom - bar.top + 8)) : 0;
+		belowBar = bar ? Math.max(0, Math.round(origin.bottom - bar.bottom)) : 0;
 		avoidRects = avoid
 			.filter((node): node is HTMLElement => Boolean(node))
 			.map((node) => zone(node, 18, 14));
@@ -369,7 +392,7 @@
 		measureAvoid();
 		const { w, h } = body;
 		const maxX = Math.max(0, width - w);
-		const maxY = Math.max(0, height - h);
+		const maxY = Math.max(0, restHeight - h);
 		let best = { x: random(0, maxX), y: random(0, maxY), score: -Infinity };
 
 		for (let attempt = 0; attempt < 18; attempt += 1) {
@@ -379,7 +402,8 @@
 				x = body.vx > 0 ? -w - 12 : width + 12;
 			} else if (body.mode === 'rise') {
 				x = width / 2 - w / 2 + random(-0.22, 0.22) * width;
-				y = maxY;
+				// From behind the shout bar, if there is one, as if it had just been sent up.
+				y = floor ? Math.max(0, height - h * 0.7) : maxY;
 			} else {
 				x = random(0, maxX);
 			}
@@ -645,8 +669,8 @@
 				if (body.y < 4) {
 					body.y += (4 - body.y) * wall;
 					body.by = Math.abs(body.by);
-				} else if (body.y + body.h > height - 4) {
-					body.y -= (body.y + body.h - height + 4) * wall;
+				} else if (body.y + body.h > restHeight - 4) {
+					body.y -= (body.y + body.h - restHeight + 4) * wall;
 					body.by = -Math.abs(body.by);
 				}
 				// Thoughts float or get panned off-screen and make way for the next one.
@@ -1287,6 +1311,8 @@
 	bind:this={field}
 	bind:clientWidth={width}
 	bind:clientHeight={height}
+	style:--floor="{floor}px"
+	style:--below-bar="{belowBar}px"
 	role="group"
 	aria-label="Thoughts from the room. Select one to give it +1; select again to remove it."
 >
@@ -1452,6 +1478,12 @@
 		pointer-events: none;
 		overflow: clip;
 		overflow-clip-margin: 0;
+		/* Thoughts slipping behind the shout bar fade out at its lower edge, not at a hard line. */
+		mask-image: linear-gradient(
+			180deg,
+			#000 calc(100% - var(--below-bar, 0px) - 1.6rem),
+			transparent calc(100% - var(--below-bar, 0px))
+		);
 	}
 	.term {
 		position: absolute;
@@ -1956,33 +1988,38 @@
 	/* Phones: smaller thoughts and buttons, so a few fit with room to swipe between them. */
 	@media (max-width: 640px) {
 		.term {
-			--base: clamp(1.05rem, 4.6vw, 1.35rem);
+			--base: clamp(0.95rem, 4vw, 1.15rem);
 		}
 		.term.mid {
-			--base: clamp(0.95rem, 3.9vw, 1.12rem);
+			--base: clamp(0.88rem, 3.5vw, 1rem);
 		}
 		.term.long {
-			--base: 0.9rem;
+			--base: 0.82rem;
 		}
 		.word {
-			--count-fs: 0.88rem;
+			--count-fs: 0.8rem;
 		}
 		.actions {
-			gap: 0.3rem;
+			gap: 0.25rem;
 		}
 		.vote {
-			width: 2.05rem;
-			height: 2.05rem;
+			width: 1.85rem;
+			height: 1.85rem;
 		}
 		.vote svg {
-			width: 0.95rem;
-			height: 0.95rem;
+			width: 0.85rem;
+			height: 0.85rem;
 		}
 		.comment,
 		.remove {
-			height: 2.05rem;
-			min-width: 2.05rem;
-			padding: 0 0.5rem;
+			height: 1.85rem;
+			min-width: 1.85rem;
+			padding: 0 0.45rem;
+		}
+		.comment svg,
+		.remove svg {
+			width: 0.9rem;
+			height: 0.9rem;
 		}
 	}
 

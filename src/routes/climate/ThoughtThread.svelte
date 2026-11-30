@@ -325,7 +325,7 @@
 		display: grid;
 		grid-template-rows: auto minmax(0, 1fr) auto;
 		width: min(46rem, calc(100% - 2rem));
-		height: max(18rem, min(40rem, calc(100% - var(--top) - 1rem)));
+		height: max(18rem, min(40rem, calc(100% - var(--top) - var(--floor, 0px) - 1rem)));
 		translate: -50% 0;
 		padding: 1.4rem 1.4rem 1.2rem;
 		border-radius: 0;
