@@ -1500,9 +1500,9 @@
 						Public thoughts and comments are checked by
 						<a href="https://thaura.ai" target="_blank" rel="noopener">Thaura</a>, an ethical AI. It
 						runs an open-weights model on its own servers in Finland, powered largely by renewable
-						energy, and it never trains on or keeps what you write. It only screens out hate,
-						harassment, threats and spam, and suggests shorter wording. TNH editors review anything
-						it flags.
+						energy, and it never trains on or keeps what you write. It screens out hate, harassment,
+						threats, swearing, insults and spam, and suggests shorter wording. TNH editors review
+						anything it flags.
 					</p>
 					<p>Private messages to TNH are never sent to any AI.</p>
 				</section>
