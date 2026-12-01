@@ -11,8 +11,10 @@
 	import SharePopover from './SharePopover.svelte';
 	import ClimateSeo from './ClimateSeo.svelte';
 	import ClimateAnalytics from './ClimateAnalytics.svelte';
+	import ClimateFonts from './ClimateFonts.svelte';
 	import NewsletterSignup from './NewsletterSignup.svelte';
 	import GetInvolvedForm from './GetInvolvedForm.svelte';
+	import ReadingList from './ReadingList.svelte';
 	import { backdrops as photos, backdropSizes } from './backdrops';
 	import type { PageProps } from './$types';
 
@@ -100,6 +102,9 @@
 
 	// Open on load when a tip was just posted without JavaScript, so its result shows.
 	let tipsOpen = $state(untrack(() => Boolean(form)));
+	// The one panel shows the tips form or the reading list, whichever button opened it.
+	let panel = $state<'tips' | 'reading'>('tips');
+	const showTips = () => (panel = 'tips');
 
 	// While the panel is open the page behind it doesn't scroll. Done here rather than by Bits UI,
 	// whose lock hides the scrollbar and so widens the page by its width: everything jumped sideways.
@@ -126,6 +131,7 @@
 </script>
 
 <ClimateAnalytics />
+<ClimateFonts />
 <ClimateSeo
 	name="The Climate Cost of Conflict"
 	description="War carries a climate cost that extends far beyond the battlefield and lasts long after the fighting ends. A multi-year project from The New Humanitarian."
@@ -190,7 +196,9 @@
 			>
 				<img src="/images/climate/tnh-wordmark-white.svg" alt="" width="165" height="44" />
 			</a>
-			<Dialog.Trigger class="landing-button masthead-cta">Get in touch</Dialog.Trigger>
+			<Dialog.Trigger class="landing-button masthead-cta" onclick={showTips}
+				>Get in touch</Dialog.Trigger
+			>
 		</header>
 
 		<main class="content">
@@ -211,17 +219,28 @@
 					</p>
 					<p>
 						Bookmark this page for ongoing reporting and research, and
-						<Dialog.Trigger class="text-link">get in touch</Dialog.Trigger> to share story ideas, data,
-						or research leads we should be following.
+						<Dialog.Trigger class="text-link" onclick={showTips}>get in touch</Dialog.Trigger> to share
+						story ideas, data, or research leads we should be following.
 					</p>
 				</div>
 				<!-- A second way into the webinar, under the text (wide screens; narrow ones show the
 				     webinar card straight after the text anyway). -->
-				<a class="landing-button intro-cta" href={eventUrl}>
-					Register for the webinar
-					<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
-					>
-				</a>
+				<div class="intro-actions">
+					<a class="landing-button intro-cta" href={eventUrl}>
+						Register for the webinar
+						<svg viewBox="0 0 16 16" aria-hidden="true"
+							><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
+						>
+					</a>
+					<Dialog.Trigger class="landing-button quiet-button" onclick={() => (panel = 'reading')}>
+						<svg viewBox="0 0 20 20" aria-hidden="true"
+							><path
+								d="M10 5.2C8.4 4 6.2 3.5 3 3.6v11.6c3.2-.1 5.4.4 7 1.6 1.6-1.2 3.8-1.7 7-1.6V3.6c-3.2-.1-5.4.4-7 1.6Z"
+							/><path d="M10 5.2v11.6" /></svg
+						>
+						Reading list
+					</Dialog.Trigger>
+				</div>
 			</section>
 
 			<aside
@@ -282,7 +301,9 @@
 						>The project is just getting started. If you work in this space, or have research,
 						stories or ideas to share, we’d love to hear from you.</span
 					>
-					<Dialog.Trigger class="landing-button card-button">Get in touch</Dialog.Trigger>
+					<Dialog.Trigger class="landing-button card-button" onclick={showTips}
+						>Get in touch</Dialog.Trigger
+					>
 				</div>
 
 				<div class="card updates">
@@ -321,11 +342,17 @@
 				if (!keyboardClose) event.preventDefault();
 			}}
 		>
-			<Dialog.Title class="visually-hidden">Get in touch</Dialog.Title>
+			<Dialog.Title class="visually-hidden"
+				>{panel === 'reading' ? 'Reading list' : 'Get in touch'}</Dialog.Title
+			>
 			<Dialog.Close class="landing-close" aria-label="Close">
 				<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
 			</Dialog.Close>
-			<GetInvolvedForm stamp={data.formStamp} {form} />
+			{#if panel === 'reading'}
+				<ReadingList />
+			{:else}
+				<GetInvolvedForm stamp={data.formStamp} {form} />
+			{/if}
 		</Dialog.Content>
 	</Dialog.Portal>
 </Dialog.Root>
@@ -370,11 +397,16 @@
 	:global(html.landing-locked) {
 		overflow-y: hidden;
 	}
+	/* The site-wide body font (Roboto, Open Sans) would make the browser fetch another, unused Roboto
+	   file alongside the page's own. */
+	:global(body:has(.landing)) {
+		font-family: 'Climate Roboto', 'Climate Roboto Fallback', Arial, sans-serif;
+	}
 	.landing {
 		--brand: #9f3e52;
 		--brand-hover: #803244;
-		--serif: 'Climate Sectra', Georgia, serif;
-		--sans: 'Climate Roboto', Arial, sans-serif;
+		--serif: 'Climate Sectra', 'Climate Sectra Fallback', Georgia, serif;
+		--sans: 'Climate Roboto', 'Climate Roboto Fallback', Arial, sans-serif;
 		--pad-x: clamp(1.1rem, 5vw, 5rem);
 		--masthead-height: clamp(3.5rem, 8svh, 4.5rem);
 		position: relative;
@@ -662,11 +694,33 @@
 		justify-self: start;
 		margin-top: 0.5rem;
 	}
-	.landing .intro-cta {
-		gap: 0.55rem;
+	/* Webinar (burgundy) and reading list (quiet) under the text, the same size. */
+	.intro-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
 		margin-top: 1.6rem;
+	}
+	.landing .intro-cta,
+	.landing :global(.quiet-button) {
+		gap: 0.55rem;
 		padding-inline: 1.3rem;
 		font-size: 1rem;
+	}
+	.landing :global(.quiet-button) {
+		background: rgb(255 255 255 / 8%);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
+	}
+	.landing :global(.quiet-button:hover) {
+		background: rgb(255 255 255 / 16%);
+	}
+	.landing :global(.quiet-button svg) {
+		width: 1.15rem;
+		height: 1.15rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linejoin: round;
 	}
 	.intro-cta svg {
 		width: 1rem;
