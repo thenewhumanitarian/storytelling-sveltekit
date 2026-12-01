@@ -73,7 +73,7 @@
 	};
 	// The reading list (button under the text, and its panel) is switched off for now (editors,
 	// 1 December). Set to true to bring it back; the entries are in reading-list.ts.
-	const readingListOn = false;
+	const readingListOn = true;
 
 	// Slideshow: starts on the photo the server picked, fades to the next every 25 seconds, and
 	// only fetches a photo once the one before it has loaded.
