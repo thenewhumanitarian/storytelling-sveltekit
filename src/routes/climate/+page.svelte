@@ -719,6 +719,35 @@
 		font-size: 0.9rem;
 		line-height: 1.45;
 	}
+	/* The whole launch article card opens the article: its one link stretches over the card, so
+	   screen readers and the keyboard still meet a single "Read the article". */
+	.card.article {
+		position: relative;
+		cursor: pointer;
+	}
+	.card.article :global(.card-button)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.card.article:hover :global(.card-button) {
+		background: var(--brand-hover);
+	}
+	.card.article:hover .card-title {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.15em;
+	}
+	.card.article:hover .card-image {
+		filter: brightness(1.08);
+	}
+	.card.article:has(:global(.card-button:focus-visible)) {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
+	.card.article :global(.card-button:focus-visible) {
+		outline: none;
+	}
 	/* The launch article's header image, across the top of its card. */
 	.card-image {
 		display: block;
@@ -729,6 +758,7 @@
 		margin: -1.05rem -1.15rem 0.55rem;
 		object-fit: cover;
 		background: rgb(255 255 255 / 6%);
+		transition: filter 200ms ease;
 	}
 	.soon .card-title,
 	.soon .card-text {
