@@ -131,6 +131,13 @@
 		return () => root.classList.remove('landing-locked');
 	});
 
+	// Links from elsewhere (the wall's About box) to /#get-in-touch open the tips form straight away.
+	onMount(() => {
+		if (location.hash !== '#get-in-touch') return;
+		panel = 'tips';
+		tipsOpen = true;
+	});
+
 	// Whether the panel was last closed from the keyboard (Escape or Enter on a button).
 	let keyboardClose = $state(false);
 	onMount(() => {
