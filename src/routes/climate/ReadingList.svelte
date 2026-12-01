@@ -40,7 +40,7 @@
 		<h2 id="reading-title">Reading list</h2>
 		<p class="intro">
 			A selection of research, reports and analysis on how war and militarisation affect the climate
-			and the environment. It’s a living list: we’ll add to it as the project develops.
+			and the environment.
 		</p>
 		{#if searchable}
 			<div class="search">
