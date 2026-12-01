@@ -7,7 +7,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { fly } from 'svelte/transition';
 	import ThoughtThread from './ThoughtThread.svelte';
-	import type { PageData } from './$types';
+	import type { PageData } from './wall/$types';
 
 	type Entry = PageData['wall'][number];
 	type Mode = 'pop' | 'edge' | 'rise';

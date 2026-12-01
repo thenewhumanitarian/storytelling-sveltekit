@@ -11,8 +11,10 @@
 	let url = $state('');
 	let copied = $state(false);
 
+	// Share the canonical address (climate.thenewhumanitarian.org) even from a preview copy.
 	onMount(() => {
-		url = location.href.split('#')[0];
+		const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+		url = canonical || location.href.split('#')[0];
 	});
 
 	const text = $derived(`${message} by The New Humanitarian: ${url}`);

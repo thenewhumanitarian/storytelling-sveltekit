@@ -1,5 +1,7 @@
 import { getBaseUrl } from '$lib/events/seo';
 import { getEventSlugs } from '$lib/events/registry';
+import { canonicalUrl, isClimateHost } from '$lib/climate-site';
+import type { RequestHandler } from './$types';
 
 const STATIC_PATHS = [
 	'/',
@@ -9,22 +11,32 @@ const STATIC_PATHS = [
 	'/stories/2025/05/22/lebanon-displacement-diaries/home'
 ];
 
-export async function GET() {
-	const base = getBaseUrl();
-	const eventPaths = getEventSlugs().map((slug) => `/events/${slug}`);
-	const paths = [...STATIC_PATHS, ...eventPaths];
-
-	const body = `<?xml version="1.0" encoding="UTF-8"?>
+function xml(urls: string[]) {
+	return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths
+${urls
 	.map(
-		(path) => `  <url>
-    <loc>${base}${path}</loc>
+		(loc) => `  <url>
+    <loc>${loc}</loc>
     <changefreq>weekly</changefreq>
   </url>`
 	)
 	.join('\n')}
 </urlset>`;
+}
+
+/**
+ * Per host: climate.thenewhumanitarian.org lists its project page (the visitor-written wall stays
+ * out of search results); every other host lists interactive's pages and events.
+ */
+export const GET: RequestHandler = async ({ url }) => {
+	const body = isClimateHost(url.hostname)
+		? xml([canonicalUrl('/climate')])
+		: xml(
+				[...STATIC_PATHS, ...getEventSlugs().map((slug) => `/events/${slug}`)].map(
+					(path) => `${getBaseUrl()}${path}`
+				)
+			);
 
 	return new Response(body, {
 		headers: {
@@ -32,4 +44,4 @@ ${paths
 			'Cache-Control': 'max-age=3600'
 		}
 	});
-}
+};

@@ -2,6 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import type { Cookies } from '@sveltejs/kit';
+import { cookiePath } from '$lib/climate-site';
 
 /**
  * Username + password access to /climate/admin, from CLIMATE_ADMIN_USER and CLIMATE_ADMIN_PASS.
@@ -69,10 +70,10 @@ export function credentialsMatch(user: string, password: string) {
 	return userOk && passOk;
 }
 
-export function startSession(cookies: Cookies) {
+export function startSession(cookies: Cookies, url: URL) {
 	const expires = Date.now() + sessionHours * 60 * 60 * 1000;
 	cookies.set(cookieName, `${expires}.${sign(expires)}`, {
-		path: '/climate/admin',
+		path: cookiePath('/climate/admin', url.hostname),
 		httpOnly: true,
 		secure: !dev,
 		sameSite: 'strict',
@@ -80,6 +81,6 @@ export function startSession(cookies: Cookies) {
 	});
 }
 
-export function endSession(cookies: Cookies) {
-	cookies.delete(cookieName, { path: '/climate/admin' });
+export function endSession(cookies: Cookies, url: URL) {
+	cookies.delete(cookieName, { path: cookiePath('/climate/admin', url.hostname) });
 }

@@ -2,7 +2,8 @@
 	import { enhance } from '$app/forms';
 	import { invalidate } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { publicPath } from '$lib/climate-site';
 	import type { SubmitFunction } from '@sveltejs/kit';
 	import type { PageProps } from './$types';
 
@@ -207,8 +208,18 @@
 		<span class="title">Climate wall admin</span>
 		{#if data.state === 'ready'}
 			<div class="bar-actions">
-				<a class="ghost" href={resolve('/climate')} target="_blank" rel="noopener">Open the wall</a>
-				<a class="ghost" href={resolve('/climate/admin/export.csv')} download>Export CSV</a>
+				<!-- Clean addresses on climate.thenewhumanitarian.org, /climate ones elsewhere. -->
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- host-dependent paths, see climate-site.ts -->
+				<a
+					class="ghost"
+					href={publicPath('/climate/wall', page.url.hostname)}
+					target="_blank"
+					rel="noopener">Open the wall</a
+				>
+				<a class="ghost" href={publicPath('/climate/admin/export.csv', page.url.hostname)} download
+					>Export CSV</a
+				>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				<form method="POST" action="?/logout" use:enhance>
 					<button class="ghost" type="submit">Log out</button>
 				</form>

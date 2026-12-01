@@ -1,4 +1,4 @@
-// "Get involved" tips form, shared by /climate/landing and the embeddable form at
+// "Get involved" tips form, shared by the /climate landing page and the embeddable form at
 // /climate/embed/forms/get-involved. Tips reuse the conversation wall's private-message path:
 // stored for TNH editors in /climate/admin, never published, never sent to AI.
 import { fail, type RequestEvent } from '@sveltejs/kit';
