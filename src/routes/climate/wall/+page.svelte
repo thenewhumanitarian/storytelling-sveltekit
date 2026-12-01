@@ -10,7 +10,8 @@
 	import ThoughtField, { type Pulse } from '../ThoughtField.svelte';
 	import SharePopover from '../SharePopover.svelte';
 	import { anchorAt, locateAnchor, type CursorAnchor } from '../cursorAnchor';
-	import ProjectPoints from '../ProjectPoints.svelte';
+	import { page } from '$app/state';
+	import { publicPath } from '$lib/climate-site';
 	import ClimateSeo from '../ClimateSeo.svelte';
 	import ClimateAnalytics from '../ClimateAnalytics.svelte';
 	import ClimateFonts from '../ClimateFonts.svelte';
@@ -19,6 +20,10 @@
 	import { connectClimateRoom, handleFor, type ClimateCursor } from '../realtime';
 	import type { PageProps } from './$types';
 
+	// The project (landing) page: "/" on climate.thenewhumanitarian.org, /climate elsewhere.
+	const projectPage = $derived(publicPath('/climate', page.url.hostname));
+	const launchArticleUrl =
+		'https://www.thenewhumanitarian.org/about-us/2026/12/01/climate-cost-conflict-introducing-our-new-project';
 	const eventUrl =
 		'https://www.thenewhumanitarian.org/events/hidden-climate-costs-militarisation-and-conflict';
 
@@ -1463,42 +1468,35 @@
 			     button stays put. -->
 			<div class="dialog-body">
 				<Dialog.Title class="climate-dialog-title">About the project</Dialog.Title>
+				<!-- The project text is the landing page's (final, 1 December). "This page" and the tips
+				     form live there, so those two links point to it. -->
 				<Dialog.Description class="climate-description">
-					War carries a climate cost that extends far beyond the battlefield and persists long after
+					War carries a climate cost that extends far beyond the battlefield and lasts long after
 					the fighting ends.
 				</Dialog.Description>
 				<p>
-					Researchers estimate that militaries account for
-					<a
-						href="https://www.sgr.org.uk/publications/estimating-military-s-global-greenhouse-gas-emissions"
-						>around 5.5 per cent of global greenhouse gas emissions</a
-					>, before counting the impact of fighting itself.
+					The New Humanitarian’s Climate Cost of Conflict is a multi-year project bringing together
+					data, on-the-ground reporting, and expertise from across the climate, humanitarian, and
+					peacebuilding fields. Together, this work will explore how militarisation and conflict are
+					driving emissions, polluting water and farmland, and disrupting climate adaptation
+					efforts. We connect evidence with the experiences of people living with the fallout,
+					including in crises that rarely make the headlines.
 				</p>
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- host-dependent paths, see climate-site.ts -->
 				<p>
-					Yet emissions are only part of the picture. Before a war starts, the defence industry
-					consumes vast natural resources to manufacture weapons, build fortifications and move
-					troops and equipment. Once fighting begins, war destroys forests and other carbon stores,
-					damages water systems and farmland, disrupts climate adaptation and diverts public money
-					from climate action. When it ends, debris, unexploded munitions and toxic waste leave
-					pollutants in soil and water for years. Rebuilding then adds further emissions.
+					Bookmark <a href={projectPage}>the project page</a> for ongoing reporting and research,
+					and
+					<a href={`${projectPage}#get-in-touch`}>get in touch</a> to share story ideas, data, or research
+					leads we should be following.
 				</p>
-				<p>
-					We often hear how climate change drives conflict. Far less is known about how conflict
-					damages the climate. The New Humanitarian is bringing this hidden toll into view. Our
-					project combines data, on-the-ground reporting and conversations among climate,
-					humanitarian and peacebuilding experts to show what conflict is doing to the planet and to
-					the people living with the consequences. Here’s what we bring:
-				</p>
-				<ProjectPoints />
-				<p>
-					<strong>Get involved.</strong> The project is just getting started. If you work in this
-					space, or have research, stories or ideas to share, we’d love to hear from you.
-					<a href="https://www.thenewhumanitarian.org/about-us/contact-us">Get in touch</a>.
-				</p>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				<ul class="project-links" aria-label="Project links">
 					<li><a href={eventUrl} target="_blank" rel="noopener">Register for the webinar</a></li>
-					<!-- Placeholder until the op-ed is published. -->
-					<li><span class="soon">Tammam’s op-ed <em>coming soon</em></span></li>
+					<li>
+						<a href={launchArticleUrl} target="_blank" rel="noopener"
+							>The Climate Cost of Conflict: Introducing our new project</a
+						>
+					</li>
 				</ul>
 				<Dialog.Close class="climate-button enter-button">Join the conversation</Dialog.Close>
 				<section class="dialog-updates" aria-labelledby="updates-title">
@@ -2505,20 +2503,6 @@
 		margin: 1.3rem 0 0;
 		padding: 0;
 		list-style: none;
-	}
-	.soon {
-		font-weight: 700;
-		color: rgb(255 255 255 / 70%);
-	}
-	.soon em {
-		margin-left: 0.35rem;
-		padding: 0.1rem 0.4rem;
-		background: rgb(255 255 255 / 14%);
-		font: 700 0.72rem/1 var(--sans);
-		font-style: normal;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		vertical-align: 0.12em;
 	}
 	:global(.climate-dialog .enter-button) {
 		margin: 1.4rem 0 1.6rem;

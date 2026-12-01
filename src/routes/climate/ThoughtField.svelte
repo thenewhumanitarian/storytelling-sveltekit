@@ -339,7 +339,7 @@
 	}
 
 	function popularity(entry: Entry) {
-		return 1 + Math.min(0.42, Math.log2(1 + Math.max(0, entry.reactions)) * 0.1);
+		return 1 + Math.min(0.3, Math.log2(1 + Math.max(0, entry.reactions)) * 0.08);
 	}
 
 	function measureAvoid() {
@@ -1494,20 +1494,20 @@
 		max-width: min(30rem, 82vw);
 		will-change: transform;
 		pointer-events: auto;
-		--base: clamp(1.15rem, 1.75vw, 1.9rem);
+		--base: clamp(0.95rem, 1.3vw, 1.4rem);
 	}
 	.term.mid {
-		--base: clamp(1rem, 1.35vw, 1.4rem);
+		--base: clamp(0.92rem, 1.15vw, 1.2rem);
 		max-width: min(24rem, 78vw);
 	}
 	.term.long {
-		--base: clamp(0.95rem, 1.08vw, 1.08rem);
+		--base: clamp(0.88rem, 0.95vw, 0.98rem);
 		max-width: min(26rem, 80vw);
 	}
 	/* Counter first, then the text; on multi-line thoughts the counter lines up with the first line. */
 	.word {
 		--fs: calc(var(--base) * var(--pop, 1));
-		--count-fs: max(0.92rem, calc(var(--fs) * 0.5));
+		--count-fs: max(0.82rem, calc(var(--fs) * 0.5));
 		display: flex;
 		align-items: center;
 		gap: 0.5em;
@@ -1584,10 +1584,10 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
-		height: 2.1rem;
-		min-width: 2.1rem;
+		height: 1.9rem;
+		min-width: 1.9rem;
 		justify-content: center;
-		padding: 0 0.55rem;
+		padding: 0 0.5rem;
 		border: 0;
 		border-radius: 100vmax;
 		background: rgb(30 30 28 / 55%);
@@ -1610,8 +1610,8 @@
 		color: #282828;
 	}
 	.comment svg {
-		width: 1.02rem;
-		height: 1.02rem;
+		width: 0.94rem;
+		height: 0.94rem;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.6;
@@ -1650,7 +1650,7 @@
 	}
 	.actions {
 		display: flex;
-		gap: 0.35rem;
+		gap: 0.3rem;
 		margin: 0.1rem 0 0 var(--text-indent, 0px);
 	}
 	.remove {
@@ -1658,10 +1658,10 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
-		height: 2.1rem;
-		min-width: 2.1rem;
+		height: 1.9rem;
+		min-width: 1.9rem;
 		justify-content: center;
-		padding: 0 0.45rem;
+		padding: 0 0.42rem;
 		border: 0;
 		border-radius: 100vmax;
 		background: rgb(30 30 28 / 55%);
@@ -1698,8 +1698,8 @@
 		outline-offset: 2px;
 	}
 	.remove svg {
-		width: 1.05rem;
-		height: 1.05rem;
+		width: 0.96rem;
+		height: 0.96rem;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.6;
@@ -1716,8 +1716,8 @@
 		flex: none;
 		display: inline-grid;
 		place-items: center;
-		width: 2.1rem;
-		height: 2.1rem;
+		width: 1.9rem;
+		height: 1.9rem;
 		border: 0;
 		border-radius: 50%;
 		background: rgb(30 30 28 / 55%);
@@ -1732,8 +1732,8 @@
 			transform 120ms ease;
 	}
 	.vote svg {
-		width: 0.98rem;
-		height: 0.98rem;
+		width: 0.9rem;
+		height: 0.9rem;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2.2;
