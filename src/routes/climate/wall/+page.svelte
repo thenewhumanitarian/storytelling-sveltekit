@@ -13,6 +13,7 @@
 	import ProjectPoints from '../ProjectPoints.svelte';
 	import ClimateSeo from '../ClimateSeo.svelte';
 	import ClimateAnalytics from '../ClimateAnalytics.svelte';
+	import ClimateFonts from '../ClimateFonts.svelte';
 	import NewsletterSignup from '../NewsletterSignup.svelte';
 	import { backdrops as photos, backdropSizes } from '../backdrops';
 	import { connectClimateRoom, handleFor, type ClimateCursor } from '../realtime';
@@ -1027,6 +1028,7 @@
 
 <!-- Live, visitor-written wall: shareable, but kept out of search results. -->
 <ClimateAnalytics />
+<ClimateFonts serifRegular />
 <ClimateSeo
 	name="The Climate Cost of Conflict: Live wall"
 	description="What impact of conflict on the environment should get more attention? Add your thoughts to The New Humanitarian’s live wall."
@@ -1574,13 +1576,17 @@
 		--brand: #9f3e52;
 		--brand-hover: #803244;
 		--ink: #282828;
-		--serif: 'Climate Sectra', Georgia, serif;
-		--sans: 'Climate Roboto', Arial, sans-serif;
+		--serif: 'Climate Sectra', 'Climate Sectra Fallback', Georgia, serif;
+		--sans: 'Climate Roboto', 'Climate Roboto Fallback', Arial, sans-serif;
 		font: 400 1rem/1.5 var(--sans);
 	}
 	.climate :where(h1, h2, p),
 	:global(.climate-dialog) :where(p, h2) {
 		margin: 0;
+	}
+	/* The site-wide body font would fetch another, unused Roboto file alongside the page's own. */
+	:global(body:has(.climate)) {
+		font-family: 'Climate Roboto', 'Climate Roboto Fallback', Arial, sans-serif;
 	}
 	.climate {
 		--masthead-height: clamp(3.5rem, 8svh, 4.5rem);

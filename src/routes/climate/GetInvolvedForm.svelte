@@ -109,8 +109,8 @@
 		--brand-hover: #803244;
 		--ink: #282828;
 		--muted: #5c5550;
-		--serif: 'Climate Sectra', Georgia, serif;
-		--sans: 'Climate Roboto', Arial, sans-serif;
+		--serif: 'Climate Sectra', 'Climate Sectra Fallback', Georgia, serif;
+		--sans: 'Climate Roboto', 'Climate Roboto Fallback', Arial, sans-serif;
 		color: var(--ink);
 		font: 400 1rem/1.5 var(--sans);
 	}
