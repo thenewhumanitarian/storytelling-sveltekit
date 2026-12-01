@@ -241,7 +241,7 @@
 				<!-- A second way into the webinar, under the text (wide screens; narrow ones show the
 				     webinar card straight after the text anyway). -->
 				<div class="intro-actions">
-					<a class="landing-button intro-cta" href={eventUrl}>
+					<a class="landing-button intro-cta" href={eventUrl} target="_blank" rel="noopener">
 						Register for the webinar
 						<svg viewBox="0 0 16 16" aria-hidden="true"
 							><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
@@ -273,7 +273,9 @@
 					<span class="card-text"
 						>With Benjamin Neimark, Neta Crawford and Mohammed Usrof, moderated by Philip Kleinfeld.</span
 					>
-					<a class="landing-button card-button" href={eventUrl}>Register now</a>
+					<a class="landing-button card-button" href={eventUrl} target="_blank" rel="noopener"
+						>Register now</a
+					>
 				</div>
 
 				<div class="card article">
