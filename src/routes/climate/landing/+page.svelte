@@ -9,6 +9,8 @@
 	import { Dialog } from 'bits-ui';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import SharePopover from '../SharePopover.svelte';
+	import ClimateSeo from '../ClimateSeo.svelte';
+	import ClimateAnalytics from '../ClimateAnalytics.svelte';
 	import NewsletterSignup from '../NewsletterSignup.svelte';
 	import GetInvolvedForm from '../GetInvolvedForm.svelte';
 	import { backdrops as photos, backdropSizes } from '../backdrops';
@@ -123,14 +125,14 @@
 	});
 </script>
 
+<ClimateAnalytics />
+<ClimateSeo
+	name="The climate cost of conflict"
+	description="War carries a climate cost that extends far beyond the battlefield and lasts long after the fighting ends. A multi-year project from The New Humanitarian."
+	route="/climate/landing"
+/>
+
 <svelte:head>
-	<title>The climate cost of conflict | The New Humanitarian</title>
-	<meta
-		name="description"
-		content="War carries a climate cost that extends far beyond the battlefield and lasts long after the fighting ends. A New Humanitarian project."
-	/>
-	<!-- Draft for review: out of search results. -->
-	<meta name="robots" content="noindex" />
 	<link
 		rel="preload"
 		as="image"

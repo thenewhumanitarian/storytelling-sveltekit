@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { autoPublishEnabled } from '$lib/server/climate-ai';
 import { climateDataService, commentsOpen, type AdminStatus } from '$lib/server/climate';
+import { publicPath } from '$lib/climate-site';
 import {
 	adminConfigured,
 	endSession,
@@ -52,7 +53,7 @@ export const load: PageServerLoad = async ({ cookies, fetch, setHeaders, depends
 };
 
 export const actions = {
-	login: async ({ request, cookies, getClientAddress }) => {
+	login: async ({ request, cookies, getClientAddress, url }) => {
 		const address = getClientAddress();
 		if (throttled(address)) {
 			return fail(429, { message: 'Too many attempts. Wait 15 minutes and try again.' });
@@ -68,13 +69,13 @@ export const actions = {
 			recordFailedLogin(address);
 			return fail(401, { message: 'That username or password isn’t right.' });
 		}
-		startSession(cookies);
-		redirect(303, '/climate/admin');
+		startSession(cookies, url);
+		redirect(303, publicPath('/climate/admin', url.hostname));
 	},
 
-	logout: async ({ cookies }) => {
-		endSession(cookies);
-		redirect(303, '/climate/admin');
+	logout: async ({ cookies, url }) => {
+		endSession(cookies, url);
+		redirect(303, publicPath('/climate/admin', url.hostname));
 	},
 
 	update: async ({ request, cookies, fetch }) => {

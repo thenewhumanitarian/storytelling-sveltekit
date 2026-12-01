@@ -3,6 +3,7 @@ import { env } from '$env/dynamic/private';
 import { env as publicEnv } from '$env/dynamic/public';
 import type { Cookies } from '@sveltejs/kit';
 import type { Moderation } from './climate-ai';
+import { cookiePath } from '$lib/climate-site';
 
 export interface WallEntry {
 	id: string;
@@ -90,9 +91,9 @@ export function climateReactor(cookies: Cookies) {
 	return token && /^[A-Za-z0-9_-]{32}$/.test(token) ? token : null;
 }
 
-export function setClimateReactor(cookies: Cookies) {
+export function setClimateReactor(cookies: Cookies, url: URL) {
 	cookies.set(reactorCookie, randomBytes(24).toString('base64url'), {
-		path: '/climate',
+		path: cookiePath('/climate', url.hostname),
 		httpOnly: true,
 		sameSite: 'lax',
 		maxAge: 60 * 60 * 24 * 30

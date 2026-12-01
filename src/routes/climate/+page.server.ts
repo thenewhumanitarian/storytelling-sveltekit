@@ -19,7 +19,7 @@ const blockedMessage =
 const blockedCommentMessage = 'This comment can’t be posted. Please keep it respectful.';
 const rateLimited = 'Too many attempts. Please wait a few minutes and try again.';
 
-export const load: PageServerLoad = async ({ cookies, fetch, setHeaders }) => {
+export const load: PageServerLoad = async ({ cookies, fetch, setHeaders, url }) => {
 	const realtime = climateRealtimeConfig();
 	// Picks the backdrop photo each visit starts on. Chosen here, not in the browser, so the
 	// server-rendered page, its image preload and the hydrated page all agree.
@@ -43,7 +43,7 @@ export const load: PageServerLoad = async ({ cookies, fetch, setHeaders }) => {
 			service.wall(reactor),
 			commentsOpen(service)
 		]);
-		if (!reactor && wallData.reactionsEnabled) setClimateReactor(cookies);
+		if (!reactor && wallData.reactionsEnabled) setClimateReactor(cookies, url);
 		return {
 			configured: true,
 			photoSeed,

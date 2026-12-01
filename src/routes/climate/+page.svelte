@@ -11,6 +11,8 @@
 	import SharePopover from './SharePopover.svelte';
 	import { anchorAt, locateAnchor, type CursorAnchor } from './cursorAnchor';
 	import ProjectPoints from './ProjectPoints.svelte';
+	import ClimateSeo from './ClimateSeo.svelte';
+	import ClimateAnalytics from './ClimateAnalytics.svelte';
 	import NewsletterSignup from './NewsletterSignup.svelte';
 	import { backdrops as photos, backdropSizes } from './backdrops';
 	import { connectClimateRoom, handleFor, type ClimateCursor } from './realtime';
@@ -1023,8 +1025,16 @@
 	);
 </script>
 
+<!-- Live, visitor-written wall: shareable, but kept out of search results. -->
+<ClimateAnalytics />
+<ClimateSeo
+	name="The climate cost of conflict: live wall"
+	description="What impact of conflict on the environment should get more attention? Add your thoughts to The New Humanitarian’s live wall."
+	route="/climate"
+	index={false}
+/>
+
 <svelte:head>
-	<title>The climate cost of conflict | The New Humanitarian</title>
 	<link
 		rel="preload"
 		as="image"
