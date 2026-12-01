@@ -8,7 +8,7 @@ import { canonicalUrl, isClimateHost } from '$lib/climate-site';
  */
 export const GET: RequestHandler = ({ url }) => {
 	if (!isClimateHost(url.hostname)) error(404, 'Not found');
-	const pages = [{ loc: canonicalUrl('/climate/landing'), changefreq: 'weekly', priority: '1.0' }];
+	const pages = [{ loc: canonicalUrl('/climate'), changefreq: 'weekly', priority: '1.0' }];
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages

@@ -4,7 +4,7 @@
 	import { onMount, tick } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { fly } from 'svelte/transition';
-	import type { PageData } from './$types';
+	import type { PageData } from './wall/$types';
 
 	type Entry = PageData['wall'][number];
 	type Comment = { id: string; created_at: string; body: string };
@@ -184,7 +184,7 @@
 		body.set('started', formStamp);
 		body.set('website', '');
 		try {
-			const response = await fetch(resolve('/climate') + '?/comment', {
+			const response = await fetch(resolve('/climate/wall') + '?/comment', {
 				method: 'POST',
 				body,
 				headers: { 'x-sveltekit-action': 'true' }

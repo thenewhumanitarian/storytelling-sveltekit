@@ -1,11 +1,10 @@
 /*
  * "The climate cost of conflict" lives on its own subdomain, climate.thenewhumanitarian.org, served
- * by this same app. The pages stay under /climate in the code; on the subdomain they have clean
- * addresses:
+ * by this same app. The pages stay under /climate in the code, and the subdomain drops that prefix:
  *
- *   climate.thenewhumanitarian.org/        → /climate/landing  (the project page)
- *   climate.thenewhumanitarian.org/wall    → /climate          (the live wall)
- *   climate.thenewhumanitarian.org/<path>  → /climate/<path>   (admin, embeds, the wall's endpoints)
+ *   climate.thenewhumanitarian.org/        → /climate         (the project page)
+ *   climate.thenewhumanitarian.org/wall    → /climate/wall    (the live wall)
+ *   climate.thenewhumanitarian.org/<path>  → /climate/<path>  (admin, embeds, the wall's endpoints)
  *
  * The reroute hook (src/hooks.ts) maps the clean addresses onto the routes; `publicPath` goes the
  * other way for links and redirects. On every other host (interactive, preview, localhost) the
@@ -31,17 +30,15 @@ const sharedPaths = new Set(['/robots.txt', '/sitemap.xml', '/favicon.ico', '/fa
 /** Subdomain address → route path. Undefined when nothing needs to change. */
 export function routePath(pathname: string): string | undefined {
 	if (sharedPaths.has(pathname)) return undefined;
-	if (pathname === '/') return '/climate/landing';
-	if (pathname === '/wall' || pathname === '/wall/') return '/climate';
 	if (pathname === '/climate' || pathname.startsWith('/climate/')) return undefined;
+	if (pathname === '/') return '/climate';
 	return `/climate${pathname}`;
 }
 
-/** Route path → the address to show on the subdomain: '/climate/landing' → '/', '/climate' → '/wall'. */
+/** Route path → the address to show on the subdomain: '/climate' → '/', '/climate/wall' → '/wall'. */
 export function subdomainPath(route: string) {
 	const [path, rest = ''] = route.split(/(?=[?#])/);
-	if (path === '/climate/landing') return `/${rest}`;
-	if (path === '/climate') return `/wall${rest}`;
+	if (path === '/climate') return `/${rest}`;
 	if (path.startsWith('/climate/')) return `${path.slice('/climate'.length)}${rest}`;
 	return route;
 }

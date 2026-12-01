@@ -15,7 +15,7 @@
 		/** The page's own name, as in og:title. The <title> adds " | The New Humanitarian". */
 		name: string;
 		description: string;
-		/** The route in this app: '/climate/landing' or '/climate'. */
+		/** The route in this app: '/climate' (landing) or '/climate/wall'. */
 		route: string;
 		/** Whether search engines may list this page (on the subdomain). */
 		index?: boolean;

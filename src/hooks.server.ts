@@ -12,7 +12,9 @@ export async function handle({ event, resolve }) {
 		(url.pathname === '/climate' || url.pathname.startsWith('/climate/')) &&
 		!url.pathname.startsWith('/climate/embed/')
 	) {
-		redirect(301, `${CLIMATE_ORIGIN}${subdomainPath(url.pathname)}${url.search}`);
+		// The landing page's old address goes straight to its new one.
+		const path = url.pathname.replace(/^\/climate\/landing\/?$/, '/climate');
+		redirect(301, `${CLIMATE_ORIGIN}${subdomainPath(path)}${url.search}`);
 	}
 
 	const response = await resolve(event);

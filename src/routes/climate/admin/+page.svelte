@@ -212,7 +212,7 @@
 				<!-- eslint-disable svelte/no-navigation-without-resolve -- host-dependent paths, see climate-site.ts -->
 				<a
 					class="ghost"
-					href={publicPath('/climate', page.url.hostname)}
+					href={publicPath('/climate/wall', page.url.hostname)}
 					target="_blank"
 					rel="noopener">Open the wall</a
 				>
