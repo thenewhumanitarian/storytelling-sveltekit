@@ -1,6 +1,6 @@
 <!--
 	Search and sharing tags for the climate pages, matching thenewhumanitarian.org's Drupal setup:
-	"Title | The New Humanitarian", og:site_name "The New Humanitarian", a 1000×552-ratio share
+	"Title | The New Humanitarian", og:site_name "The New Humanitarian", a 1000×552 share
 	image, twitter:site @newhumanitarian, and schema.org that points at the main site's own
 	#website and #organization records instead of describing TNH again.
 
@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
 	import { page } from '$app/state';
-	import { canonicalUrl, CLIMATE_ORIGIN, isClimateHost } from '$lib/climate-site';
+	import { canonicalUrl, isClimateHost } from '$lib/climate-site';
 
 	type Props = {
 		/** The page's own name, as in og:title. The <title> adds " | The New Humanitarian". */
@@ -23,11 +23,14 @@
 	let { name, description, route, index = true }: Props = $props();
 
 	const tnh = 'https://www.thenewhumanitarian.org/';
+	// The launch article's share image (1 December 2026), as thenewhumanitarian.org serves it: its
+	// 1000×552 social_large style with the TNH watermark, from TNH's image CDN (the www address
+	// only redirects there, and link-preview bots handle a direct URL best).
 	const image = {
-		url: `${CLIMATE_ORIGIN}/images/climate/share-card.jpg?v=2`,
-		width: 2000,
-		height: 1104,
-		alt: 'The Climate Cost of Conflict: a man looks over destroyed homes in Idlib, Syria'
+		url: 'https://assets.thenewhumanitarian.org/s3fs-public/styles/social_large/public/2026-12/header-cc-00.jpg?itok=xnMCeeUS',
+		width: 1000,
+		height: 552,
+		alt: 'Smoke rises in southern Lebanon following an Israeli strike, as seen from Zawtar al-Gharbiyeh, southern Lebanon, 13 September 2026.'
 	};
 
 	const canonical = $derived(canonicalUrl(route));
