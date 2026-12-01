@@ -244,14 +244,16 @@
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
+	/* No underline at rest, as on the main site; it appears on hover and keyboard focus. */
 	.title {
 		font: 700 1.2rem/1.25 var(--serif);
-		text-decoration: underline;
-		text-decoration-color: rgb(40 40 40 / 25%);
+		text-decoration: none;
 		text-underline-offset: 0.18em;
-		transition: text-decoration-color 150ms ease;
+		text-decoration-thickness: 1px;
 	}
-	a:hover .title {
+	a:hover .title,
+	a:focus-visible .title {
+		text-decoration: underline;
 		text-decoration-color: var(--brand);
 	}
 	.author {
