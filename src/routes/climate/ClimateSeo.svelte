@@ -24,10 +24,10 @@
 
 	const tnh = 'https://www.thenewhumanitarian.org/';
 	const image = {
-		url: `${CLIMATE_ORIGIN}/images/climate/share-card.jpg`,
+		url: `${CLIMATE_ORIGIN}/images/climate/share-card.jpg?v=2`,
 		width: 2000,
 		height: 1104,
-		alt: 'The climate cost of conflict: a man looks over destroyed homes in Idlib, Syria'
+		alt: 'The Climate Cost of Conflict: a man looks over destroyed homes in Idlib, Syria'
 	};
 
 	const canonical = $derived(canonicalUrl(route));

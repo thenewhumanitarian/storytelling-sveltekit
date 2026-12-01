@@ -13,7 +13,7 @@
 </script>
 
 <svelte:head>
-	<title>Get involved | The climate cost of conflict | The New Humanitarian</title>
+	<title>Get involved | The Climate Cost of Conflict | The New Humanitarian</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

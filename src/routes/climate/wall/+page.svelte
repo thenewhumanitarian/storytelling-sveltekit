@@ -199,8 +199,8 @@
 	let reloadWall: (() => void) | undefined;
 	let snapshotVersion = 0;
 	let rippleKey = 0;
-	const shareTitle = 'The climate cost of conflict | The New Humanitarian';
-	const shareMessage = 'The climate cost of conflict: join the conversation';
+	const shareTitle = 'The Climate Cost of Conflict | The New Humanitarian';
+	const shareMessage = 'The Climate Cost of Conflict: join the conversation';
 
 	// Bumped on every live "wall changed" signal so an open comment thread refetches.
 	let wallTick = $state(0);
@@ -1028,7 +1028,7 @@
 <!-- Live, visitor-written wall: shareable, but kept out of search results. -->
 <ClimateAnalytics />
 <ClimateSeo
-	name="The climate cost of conflict: live wall"
+	name="The Climate Cost of Conflict: Live wall"
 	description="What impact of conflict on the environment should get more attention? Add your thoughts to The New Humanitarian’s live wall."
 	route="/climate/wall"
 	index={false}
@@ -1188,7 +1188,7 @@
 
 			<div class="scene-content">
 				<div class="intro" bind:this={intro}>
-					<h1>The climate cost of conflict</h1>
+					<h1>The Climate Cost of Conflict</h1>
 					<p class="deck">War carries a climate cost that extends far beyond the battlefield.</p>
 					<div class="intro-links">
 						<a class="event-link" href={eventUrl} target="_blank" rel="noopener">

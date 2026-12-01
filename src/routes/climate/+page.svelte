@@ -1,6 +1,6 @@
 <script lang="ts">
 	/*
-	 * Landing page for "The climate cost of conflict", in the full-bleed look of the wall prototype
+	 * Landing page for "The Climate Cost of Conflict", in the full-bleed look of the wall prototype
 	 * at /climate but without the live wall: the photos rotate behind the page, Jessica's project
 	 * text sits on it, with the webinar, Tammam's letter (placeholder) and "Get in touch" beside it.
 	 * "Get in touch" opens the private tips form in a panel.
@@ -127,7 +127,7 @@
 
 <ClimateAnalytics />
 <ClimateSeo
-	name="The climate cost of conflict"
+	name="The Climate Cost of Conflict"
 	description="War carries a climate cost that extends far beyond the battlefield and lasts long after the fighting ends. A multi-year project from The New Humanitarian."
 	route="/climate"
 />
@@ -179,8 +179,8 @@
 		<header class="masthead">
 			<div class="share">
 				<SharePopover
-					title="The climate cost of conflict | The New Humanitarian"
-					message="The climate cost of conflict"
+					title="The Climate Cost of Conflict | The New Humanitarian"
+					message="The Climate Cost of Conflict"
 				/>
 			</div>
 			<a
@@ -195,7 +195,7 @@
 
 		<main class="content">
 			<section class="intro">
-				<h1>The climate cost of conflict</h1>
+				<h1>The Climate Cost of Conflict</h1>
 				<p class="lead">
 					War carries a climate cost that extends far beyond the battlefield and lasts long after
 					the fighting ends.
@@ -240,36 +240,40 @@
 					<a class="landing-button card-button" href={eventUrl}>Register now</a>
 				</div>
 
-				<div class="card letter" class:soon={!letterUrl}>
-					<span class="kicker">{letterUrl ? 'Op-ed' : 'Op-ed · Coming soon'}</span>
-					<div class="letter-row">
-						<div class="portrait" style:background-image={`url(${portrait.placeholder})`}>
-							<picture>
-								<source type="image/avif" srcset={portrait.avif} sizes="4.5rem" />
-								<img
-									src={portrait.src}
-									srcset={portrait.webp}
-									sizes="4.5rem"
-									alt=""
-									width="72"
-									height="72"
-									loading="lazy"
-									decoding="async"
-									class:loaded={portraitLoaded}
-									use:whenLoaded={() => (portraitLoaded = true)}
-								/>
-							</picture>
-						</div>
-						<div class="letter-text">
-							<span class="card-title">A letter from Tammam</span>
-							{#if letterUrl}
-								<a class="landing-button card-button" href={letterUrl}>Read the letter</a>
-							{:else}
-								<span class="card-text">His letter on the project will be published here.</span>
-							{/if}
+				<!-- Hidden until there is something to link to (editors, 1 December): the op-ed's format
+				     and authors aren't settled. Set letterUrl to show it again. -->
+				{#if letterUrl}
+					<div class="card letter" class:soon={!letterUrl}>
+						<span class="kicker">{letterUrl ? 'Op-ed' : 'Op-ed · Coming soon'}</span>
+						<div class="letter-row">
+							<div class="portrait" style:background-image={`url(${portrait.placeholder})`}>
+								<picture>
+									<source type="image/avif" srcset={portrait.avif} sizes="4.5rem" />
+									<img
+										src={portrait.src}
+										srcset={portrait.webp}
+										sizes="4.5rem"
+										alt=""
+										width="72"
+										height="72"
+										loading="lazy"
+										decoding="async"
+										class:loaded={portraitLoaded}
+										use:whenLoaded={() => (portraitLoaded = true)}
+									/>
+								</picture>
+							</div>
+							<div class="letter-text">
+								<span class="card-title">A letter from Tammam</span>
+								{#if letterUrl}
+									<a class="landing-button card-button" href={letterUrl}>Read the letter</a>
+								{:else}
+									<span class="card-text">His letter on the project will be published here.</span>
+								{/if}
+							</div>
 						</div>
 					</div>
-				</div>
+				{/if}
 
 				<div class="card">
 					<span class="kicker">Get involved</span>
