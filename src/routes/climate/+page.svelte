@@ -57,8 +57,23 @@
 	// The webinar page. After 4 December, point the card at the recording (see the card below).
 	const eventUrl =
 		'https://www.thenewhumanitarian.org/events/hidden-climate-costs-militarisation-and-conflict';
-	// Tammam's letter/op-ed: shown as "coming soon" until there is a link.
+	// Tammam's letter/op-ed: hidden until there is a link.
 	const letterUrl: string | null = null;
+	// The launch article (1 December 2026), in the card where the letter was.
+	const launchArticle = {
+		url: 'https://www.thenewhumanitarian.org/about-us/2026/12/01/climate-cost-conflict-introducing-our-new-project',
+		title: 'The Climate Cost of Conflict: Introducing our new project',
+		summary:
+			'War inflicts an environmental and human toll that stretches far beyond the battlefield, and lingers long after the fighting ends.',
+		// The article's header image, from TNH's own image CDN.
+		image:
+			'https://assets.thenewhumanitarian.org/s3fs-public/styles/responsive_large_2x/public/2026-12/header-cc-00.jpg.webp?itok=_ow3qCnk',
+		imageAlt:
+			'Smoke rises in southern Lebanon following an Israeli strike, as seen from Zawtar al-Gharbiyeh, southern Lebanon, 13 September 2026.'
+	};
+	// The reading list (button under the text, and its panel) is switched off for now (editors,
+	// 1 December). Set to true to bring it back; the entries are in reading-list.ts.
+	const readingListOn = false;
 
 	// Slideshow: starts on the photo the server picked, fades to the next every 25 seconds, and
 	// only fetches a photo once the one before it has loaded.
@@ -232,14 +247,16 @@
 							><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
 						>
 					</a>
-					<Dialog.Trigger class="landing-button quiet-button" onclick={() => (panel = 'reading')}>
-						<svg viewBox="0 0 20 20" aria-hidden="true"
-							><path
-								d="M10 5.2C8.4 4 6.2 3.5 3 3.6v11.6c3.2-.1 5.4.4 7 1.6 1.6-1.2 3.8-1.7 7-1.6V3.6c-3.2-.1-5.4.4-7 1.6Z"
-							/><path d="M10 5.2v11.6" /></svg
-						>
-						Reading list
-					</Dialog.Trigger>
+					{#if readingListOn}
+						<Dialog.Trigger class="landing-button quiet-button" onclick={() => (panel = 'reading')}>
+							<svg viewBox="0 0 20 20" aria-hidden="true"
+								><path
+									d="M10 5.2C8.4 4 6.2 3.5 3 3.6v11.6c3.2-.1 5.4.4 7 1.6 1.6-1.2 3.8-1.7 7-1.6V3.6c-3.2-.1-5.4.4-7 1.6Z"
+								/><path d="M10 5.2v11.6" /></svg
+							>
+							Reading list
+						</Dialog.Trigger>
+					{/if}
 				</div>
 			</section>
 
@@ -257,6 +274,22 @@
 						>With Benjamin Neimark, Neta Crawford and Mohammed Usrof, moderated by Philip Kleinfeld.</span
 					>
 					<a class="landing-button card-button" href={eventUrl}>Register now</a>
+				</div>
+
+				<div class="card article">
+					<img
+						class="card-image"
+						src={launchArticle.image}
+						alt={launchArticle.imageAlt}
+						width="640"
+						height="360"
+						decoding="async"
+					/>
+					<span class="kicker">Introducing the project · 1 December 2026</span>
+					<span class="card-title">{launchArticle.title}</span>
+					<span class="card-text">{launchArticle.summary}</span>
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- thenewhumanitarian.org article -->
+					<a class="landing-button card-button" href={launchArticle.url}>Read the article</a>
 				</div>
 
 				<!-- Hidden until there is something to link to (editors, 1 December): the op-ed's format
@@ -685,6 +718,17 @@
 		color: rgb(255 255 255 / 82%);
 		font-size: 0.9rem;
 		line-height: 1.45;
+	}
+	/* The launch article's header image, across the top of its card. */
+	.card-image {
+		display: block;
+		width: calc(100% + 2.3rem);
+		max-width: none;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		margin: -1.05rem -1.15rem 0.55rem;
+		object-fit: cover;
+		background: rgb(255 255 255 / 6%);
 	}
 	.soon .card-title,
 	.soon .card-text {
