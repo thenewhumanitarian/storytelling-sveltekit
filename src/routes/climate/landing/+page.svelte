@@ -9,7 +9,6 @@
 	import { Dialog } from 'bits-ui';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import SharePopover from '../SharePopover.svelte';
-	import ProjectPoints from '../ProjectPoints.svelte';
 	import NewsletterSignup from '../NewsletterSignup.svelte';
 	import GetInvolvedForm from '../GetInvolvedForm.svelte';
 	import { backdrops as photos, backdropSizes } from '../backdrops';
@@ -128,7 +127,7 @@
 	<title>The climate cost of conflict | The New Humanitarian</title>
 	<meta
 		name="description"
-		content="War carries a climate cost that extends far beyond the battlefield and persists long after the fighting ends. A New Humanitarian project."
+		content="War carries a climate cost that extends far beyond the battlefield and lasts long after the fighting ends. A New Humanitarian project."
 	/>
 	<!-- Draft for review: out of search results. -->
 	<meta name="robots" content="noindex" />
@@ -196,34 +195,23 @@
 			<section class="intro">
 				<h1>The climate cost of conflict</h1>
 				<p class="lead">
-					War carries a climate cost that extends far beyond the battlefield and persists long after
+					War carries a climate cost that extends far beyond the battlefield and lasts long after
 					the fighting ends.
 				</p>
 				<div class="text">
 					<p>
-						Researchers estimate that militaries account for
-						<a
-							href="https://www.sgr.org.uk/publications/estimating-military-s-global-greenhouse-gas-emissions"
-							>around 5.5 per cent of global greenhouse gas emissions</a
-						>, before counting the impact of fighting itself.
+						The New Humanitarian’s Climate Cost of Conflict is a multi-year project bringing
+						together data, on-the-ground reporting, and expertise from across the climate,
+						humanitarian, and peacebuilding fields. Together, this work will explore how
+						militarisation and conflict are driving emissions, polluting water and farmland, and
+						disrupting climate adaptation efforts. We connect evidence with the experiences of
+						people living with the fallout, including in crises that rarely make the headlines.
 					</p>
 					<p>
-						Yet emissions are only part of the picture. Before a war starts, the defence industry
-						consumes vast natural resources to manufacture weapons, build fortifications and move
-						troops and equipment. Once fighting begins, war destroys forests and other carbon
-						stores, damages water systems and farmland, disrupts climate adaptation and diverts
-						public money from climate action. When it ends, debris, unexploded munitions and toxic
-						waste leave pollutants in soil and water for years. Rebuilding then adds further
-						emissions.
+						Bookmark this page for ongoing reporting and research, and
+						<Dialog.Trigger class="text-link">get in touch</Dialog.Trigger> to share story ideas, data,
+						or research leads we should be following.
 					</p>
-					<p>
-						We often hear how climate change drives conflict. Far less is known about how conflict
-						damages the climate. The New Humanitarian is bringing this hidden toll into view. Our
-						project combines data, on-the-ground reporting and conversations among climate,
-						humanitarian and peacebuilding experts to show what conflict is doing to the planet and
-						to the people living with the consequences. Here’s what we bring:
-					</p>
-					<ProjectPoints />
 				</div>
 			</section>
 
@@ -556,6 +544,23 @@
 		text-underline-offset: 0.2em;
 	}
 	.text a:hover {
+		text-decoration-color: #fff;
+	}
+	/* "get in touch" in the text opens the same tips form as the buttons, styled as a link. */
+	.text :global(.text-link) {
+		display: inline;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: #fff;
+		font: inherit;
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-color: rgb(255 255 255 / 45%);
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	.text :global(.text-link:hover) {
 		text-decoration-color: #fff;
 	}
 
