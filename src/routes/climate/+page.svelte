@@ -16,6 +16,7 @@
 	import GetInvolvedForm from './GetInvolvedForm.svelte';
 	import ReadingList from './ReadingList.svelte';
 	import { backdrops as photos, backdropSizes } from './backdrops';
+	import { webinar } from './event';
 	import type { PageProps } from './$types';
 
 	// Tammam's portrait: square, black and white (made with sharp from his author photo).
@@ -76,9 +77,6 @@
 
 	let { data, form }: PageProps = $props();
 
-	// The webinar page. After 4 December, point the card at the recording (see the card below).
-	const eventUrl =
-		'https://www.thenewhumanitarian.org/events/hidden-climate-costs-militarisation-and-conflict';
 	// Tammam's letter/op-ed: hidden until there is a link.
 	const letterUrl: string | null = null;
 	// The launch article (1 December 2026), in the card where the letter was.
@@ -271,7 +269,12 @@
 					<!-- A second way into the webinar, under the text (wide screens; narrow ones show the
 				     webinar card straight after the text anyway). -->
 					<div class="intro-actions">
-						<a class="landing-button intro-cta" href={eventUrl} target="_blank" rel="noopener">
+						<a
+							class="landing-button intro-cta"
+							href={webinar.url}
+							target="_blank"
+							rel="external noopener"
+						>
 							Register for the webinar
 							<svg viewBox="0 0 16 16" aria-hidden="true"
 								><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
@@ -297,13 +300,14 @@
 			<aside class="cards" aria-label="Webinar, letter and getting involved">
 				<!-- After the webinar: "Watch the webinar", "Recorded 4 December 2026", link to the recording. -->
 				<div class="card">
-					<span class="kicker">Webinar · 4 December 2026, 15:00 GMT</span>
-					<span class="card-title">The hidden climate costs of militarisation and conflict</span>
-					<span class="card-text"
-						>With Benjamin Neimark, Neta Crawford and Mohammed Usrof, moderated by Philip Kleinfeld.</span
-					>
-					<a class="landing-button card-button" href={eventUrl} target="_blank" rel="noopener"
-						>Register now</a
+					<span class="kicker">Webinar · {webinar.date}, {webinar.time}</span>
+					<span class="card-title">{webinar.title}</span>
+					<span class="card-text">{webinar.speakers}</span>
+					<a
+						class="landing-button card-button"
+						href={webinar.url}
+						target="_blank"
+						rel="external noopener">Register now</a
 					>
 				</div>
 
