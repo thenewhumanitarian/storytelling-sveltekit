@@ -17,9 +17,68 @@
 		embedded = window.self !== window.top;
 	});
 
+	function fitHeadline(summary: HTMLElement) {
+		const heading = summary.querySelector('h2');
+		if (!heading) return;
+		const fit = () => {
+			heading.style.removeProperty('font-size');
+			if (!summary.clientHeight || summary.scrollHeight <= summary.clientHeight) return;
+			let largest = Math.floor(parseFloat(getComputedStyle(heading).fontSize));
+			let smallest = 14;
+			while (smallest < largest) {
+				const size = Math.ceil((smallest + largest) / 2);
+				heading.style.fontSize = `${size}px`;
+				if (summary.scrollHeight <= summary.clientHeight) smallest = size;
+				else largest = size - 1;
+			}
+			heading.style.fontSize = `${smallest}px`;
+		};
+		const observer = new ResizeObserver(fit);
+		observer.observe(summary);
+		document.fonts.addEventListener('loadingdone', fit);
+		fit();
+		return () => {
+			observer.disconnect();
+			document.fonts.removeEventListener('loadingdone', fit);
+		};
+	}
+
 	function move(step: number) {
 		index = (index + step + data.readings.length) % data.readings.length;
 	}
+	let start: { id: number; x: number; y: number } | undefined;
+	function startSwipe(event: PointerEvent) {
+		if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
+		start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+		event.target.setPointerCapture(event.pointerId);
+	}
+	function finishSwipe(event: PointerEvent) {
+		if (start?.id !== event.pointerId) return;
+		const dx = event.clientX - start.x;
+		const dy = event.clientY - start.y;
+		start = undefined;
+		if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+	}
+
+	let lastWheel = -Infinity;
+	let travel = 0;
+	let stepped = false;
+	function wheel(event: WheelEvent) {
+		if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+		event.preventDefault();
+		// Ignore the momentum tail after a trackpad swipe changes the article.
+		if (event.timeStamp - lastWheel > 180) {
+			travel = 0;
+			stepped = false;
+		}
+		lastWheel = event.timeStamp;
+		travel += event.deltaX * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerWidth : 1);
+		if (!stepped && Math.abs(travel) >= 40) {
+			stepped = true;
+			move(travel > 0 ? 1 : -1);
+		}
+	}
+
 	function navigate(event: KeyboardEvent) {
 		if (listView || !entry || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
 		event.preventDefault();
@@ -77,14 +136,23 @@
 		</ul>
 	{:else if entry}
 		{#key entry.url}
-			<article aria-label="Current reading">
-				<ReadingStatus status={history.status(entry.url)} />
-				<h2>
-					<ReadingLink url={entry.url} title={entry.title} record={history.record} />
-				</h2>
-				<p class="credit" title={`${entry.source} · ${entry.author}`}>
-					{entry.source} · {entry.author}
-				</p>
+			<article
+				aria-label="Current reading"
+				onpointerdown={startSwipe}
+				onpointerup={finishSwipe}
+				onpointercancel={() => (start = undefined)}
+				ondragstart={(event) => event.preventDefault()}
+				onwheel={wheel}
+			>
+				<div class="summary" {@attach fitHeadline}>
+					<ReadingStatus status={history.status(entry.url)} />
+					<h2>
+						<ReadingLink url={entry.url} title={entry.title} record={history.record} />
+					</h2>
+					<p class="credit" title={`${entry.source} · ${entry.author}`}>
+						{entry.source} · {entry.author}
+					</p>
+				</div>
 				<ReadingLink url={entry.url} title={entry.title} record={history.record} button />
 			</article>
 		{/key}
@@ -170,11 +238,30 @@
 	article {
 		flex: 1;
 		min-height: 0;
-		overflow: auto;
-		align-content: safe center;
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		touch-action: pan-y pinch-zoom;
+		user-select: none;
+		gap: var(--inset);
 		padding: var(--inset);
 	}
+	.summary {
+		touch-action: pan-y pinch-zoom;
+		min-width: 0;
+		overflow-y: auto;
+		align-content: start;
+	}
+	.reading-embed :global(.button) {
+		min-height: 0;
+		padding: 10px 15px;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+	article :global(.button) {
+		margin-top: 0;
+	}
 	h2 {
+		margin: 0;
 		color: #000;
 		font-family: Sectra, Georgia, serif;
 		font-weight: 700;
@@ -266,6 +353,38 @@
 	.views .control:focus-visible {
 		z-index: 1;
 		outline-color: white;
+	}
+	@media (max-height: 300px) {
+		header,
+		footer {
+			padding-block: 4px;
+		}
+		article {
+			gap: 4px;
+		}
+	}
+	@media (max-height: 235px) {
+		header,
+		footer {
+			padding-block: 2px;
+		}
+		article {
+			position: relative;
+			padding-block: 4px;
+			gap: 2px;
+		}
+		.summary :global(.reading-status) {
+			margin-bottom: 1px;
+		}
+		h2 {
+			line-height: 1.05;
+		}
+		.credit {
+			position: absolute;
+			inset-inline: var(--inset) calc(var(--inset) + 132px);
+			bottom: 12px;
+			margin: 0;
+		}
 	}
 	.page-count {
 		position: relative;
