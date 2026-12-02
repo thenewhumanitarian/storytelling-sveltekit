@@ -48,9 +48,8 @@
 		return { destroy: () => img.removeEventListener('load', check) };
 	}
 
-	// The cards column sticks while the text scrolls; when it's taller than the window it sticks
-	// by its bottom edge instead, so every card can still be reached.
-	let cardsHeight = $state(0);
+	// Let a tall intro scroll far enough to reveal its last button before it sticks.
+	let introHeight = $state(0);
 
 	let { data, form }: PageProps = $props();
 
@@ -224,7 +223,7 @@
 		</header>
 
 		<main class="content">
-			<section class="intro">
+			<section class="intro" bind:clientHeight={introHeight} style:--intro-h={`${introHeight}px`}>
 				<h1>The Climate Cost of Conflict</h1>
 				<p class="lead">
 					War carries a climate cost that extends far beyond the battlefield and lasts long after
@@ -267,12 +266,7 @@
 				</div>
 			</section>
 
-			<aside
-				class="cards"
-				aria-label="Webinar, letter and getting involved"
-				bind:clientHeight={cardsHeight}
-				style:--cards-h={`${cardsHeight}px`}
-			>
+			<aside class="cards" aria-label="Webinar, letter and getting involved">
 				<!-- After the webinar: "Watch the webinar", "Recorded 4 December 2026", link to the recording. -->
 				<div class="card">
 					<span class="kicker">Webinar · 4 December 2026, 15:00 GMT</span>
@@ -357,7 +351,6 @@
 				</div>
 			</aside>
 
-			<!-- In the grid beside the cards, so their sticky area runs to the page end. -->
 			<footer class="footer">
 				{#key current}
 					<span class="credit"
@@ -655,12 +648,12 @@
 	.intro {
 		grid-column: 1;
 		grid-row: 1;
+		position: sticky;
+		top: min(calc(var(--masthead-height) + 1.5rem), calc(100svh - var(--intro-h, 0px) - 1.5rem));
 	}
 	.cards {
 		grid-column: 2;
-		grid-row: 1 / span 2;
-		position: sticky;
-		top: min(calc(var(--masthead-height) + 1.5rem), calc(100svh - var(--cards-h, 0px) - 1.5rem));
+		grid-row: 1;
 		display: grid;
 		gap: 0.85rem;
 	}
@@ -926,7 +919,7 @@
 			grid-column: 1;
 			grid-row: auto;
 		}
-		.cards {
+		.intro {
 			position: static;
 		}
 		.landing .intro-cta {
