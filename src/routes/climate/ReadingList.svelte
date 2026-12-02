@@ -6,7 +6,12 @@
 	never pushes them out of view. Search appears once the list is long enough to need it.
 -->
 <script lang="ts">
+	import ReadingLink from './ReadingLink.svelte';
+	import ReadingStatus from './ReadingStatus.svelte';
+	import { readingHistory } from './reading-history.svelte';
 	import { readingKinds, readingList, type ReadingKind } from './reading-list';
+
+	const history = readingHistory();
 
 	/** From this many entries on, a search box filters the list. */
 	const SEARCH_FROM = 5;
@@ -83,12 +88,12 @@
 	<ul>
 		{#each shown as item (item.url)}
 			<li>
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external articles -->
-				<a href={item.url} target="_blank" rel="noopener">
-					<span class="meta">{item.format} · {item.date}</span>
-					<span class="title">{item.title}</span>
-					<span class="author">{item.author} · <span class="source">{item.source}</span></span>
-				</a>
+				<ReadingStatus status={history.status(item.url)} />
+				<span class="title"
+					><ReadingLink url={item.url} title={item.title} record={history.record} /></span
+				>
+				<span class="author">{item.author} · <span class="source">{item.source}</span></span>
+				<ReadingLink url={item.url} title={item.title} record={history.record} button />
 			</li>
 		{:else}
 			<li class="none">
@@ -226,23 +231,12 @@
 	li:first-child {
 		border-top: 1px solid var(--line);
 	}
-	a {
+	li {
 		display: grid;
 		gap: 0.2rem;
 		padding: 0.95rem 0;
 		color: inherit;
 		text-decoration: none;
-	}
-	a:focus-visible {
-		outline: 2px solid var(--brand);
-		outline-offset: -2px;
-	}
-	.meta {
-		color: var(--brand);
-		font-size: 0.78rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
 	}
 	/* No underline at rest, as on the main site; it appears on hover and keyboard focus. */
 	.title {
@@ -250,11 +244,6 @@
 		text-decoration: none;
 		text-underline-offset: 0.18em;
 		text-decoration-thickness: 1px;
-	}
-	a:hover .title,
-	a:focus-visible .title {
-		text-decoration: underline;
-		text-decoration-color: var(--brand);
 	}
 	.author {
 		color: var(--muted);
