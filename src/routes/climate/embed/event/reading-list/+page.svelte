@@ -39,7 +39,7 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 <main class={['reading-embed', { embedded }]}>
 	<header>
-		<h1>Reading list</h1>
+		<h1>Event reading list</h1>
 		<div class="views" role="group" aria-label="Reading view">
 			<button
 				class="control"
@@ -139,7 +139,6 @@
 			'Climate Roboto Fallback',
 			Arial,
 			sans-serif;
-		border-top: 5px solid var(--burgundy);
 	}
 	:global(html:has(.reading-embed)),
 	:global(body:has(.reading-embed)),
@@ -156,7 +155,7 @@
 		align-items: center;
 		justify-content: space-between;
 		flex: none;
-		padding: var(--inset);
+		padding-block: var(--inset);
 		color: #fff;
 	}
 	header {
@@ -228,7 +227,7 @@
 	}
 	:focus-visible {
 		outline: 2px solid currentColor;
-		outline-offset: 2px;
+		outline-offset: -3px;
 	}
 
 	button {
@@ -269,6 +268,8 @@
 		outline-color: white;
 	}
 	.page-count {
+		position: relative;
+		top: 1px;
 		font-size: clamp(16px, 3.5vmin, 28px);
 		font-weight: 400;
 		line-height: 1;
