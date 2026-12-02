@@ -92,11 +92,13 @@
 			{/if}
 		</div>
 		<footer>
-			<small
-				>Photo: <a href={credit.page} target="_blank" rel="external noopener"
-					>{credit.name} / {credit.source}</a
-				></small
-			>
+			{#if !photoPanel}
+				<small
+					>Photo: <a href={credit.page} target="_blank" rel="external noopener"
+						>{credit.name} / {credit.source}</a
+					></small
+				>
+			{/if}
 			<button
 				onclick={() => (paused = !paused)}
 				aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
@@ -222,6 +224,13 @@
 	.photo-panel h1 {
 		font-size: clamp(31px, 12vmin, 88px);
 		line-height: 0.99;
+	}
+	.photo-panel .content {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto 1fr;
+	}
+	.photo-panel .dateline {
+		grid-column: 1 / -1;
 	}
 	.story p {
 		max-width: 54ch;
