@@ -443,7 +443,7 @@
 		--serif: 'Climate Sectra', 'Climate Sectra Fallback', Georgia, serif;
 		--sans: 'Climate Roboto', 'Climate Roboto Fallback', Arial, sans-serif;
 		--pad-x: clamp(1.1rem, 5vw, 5rem);
-		--masthead-height: clamp(3.5rem, 8svh, 4.5rem);
+		--masthead-height: clamp(4rem, calc(8svh + 0.5rem), 5rem);
 		position: relative;
 		display: grid;
 		grid-template-rows: auto 1fr;
@@ -541,11 +541,13 @@
 		top: 0;
 		z-index: 5;
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		align-items: center;
 		height: var(--masthead-height);
 		padding-inline: max(0.5rem, calc((var(--masthead-height) - 2.75rem) / 2));
-		background: #282828;
+		background: rgb(40 40 40 / 90%);
+		backdrop-filter: blur(12px);
+		box-shadow: inset 0 -1px rgb(255 255 255 / 9%);
 	}
 	.share {
 		justify-self: start;
@@ -942,6 +944,17 @@
 		.landing :global(.masthead-cta) {
 			padding: 0.5rem 0.8rem;
 			font-size: 0.85rem;
+		}
+	}
+	@media (max-width: 360px) {
+		.wordmark img {
+			width: 6.25rem;
+		}
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.masthead {
+			background: #282828;
+			backdrop-filter: none;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

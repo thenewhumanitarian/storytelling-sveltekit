@@ -19,6 +19,7 @@
 	rel="noopener"
 	class={{ button }}
 	aria-label={button ? `Read more: ${title}` : undefined}
+	title={button ? undefined : title}
 	onclick={(event) => record(event, url)}
 	onauxclick={(event) => record(event, url)}
 >
@@ -42,10 +43,9 @@
 		color: inherit;
 		text-decoration: none;
 	}
-	a:hover,
-	a:focus-visible {
-		text-decoration: underline;
-		text-underline-offset: 0.14em;
+	a:not(.button):hover,
+	a:not(.button):focus-visible {
+		color: #9f3e52;
 	}
 	a:focus-visible {
 		outline: 2px solid #282828;

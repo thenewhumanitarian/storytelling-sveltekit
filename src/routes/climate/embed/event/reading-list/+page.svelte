@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import ReadingLink from '../../../ReadingLink.svelte';
 	import ReadingStatus from '../../../ReadingStatus.svelte';
 	import { readingHistory } from '../../../reading-history.svelte';
@@ -11,6 +12,10 @@
 	let listView = $state(false);
 	let index = $state(0);
 	let entry = $derived(data.readings[index]);
+	let embedded = $state(false);
+	onMount(() => {
+		embedded = window.self !== window.top;
+	});
 
 	function move(step: number) {
 		index = (index + step + data.readings.length) % data.readings.length;
@@ -32,7 +37,7 @@
 <ClimateFonts />
 <!-- External links open outside the Drupal iframe. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
-<main>
+<main class={['reading-embed', { embedded }]}>
 	<header>
 		<h1>Reading list</h1>
 		<div class="views" role="group" aria-label="Reading view">
@@ -77,7 +82,9 @@
 				<h2>
 					<ReadingLink url={entry.url} title={entry.title} record={history.record} />
 				</h2>
-				<p class="by">{entry.author} · {entry.source}</p>
+				<p class="credit" title={`${entry.source} · ${entry.author}`}>
+					{entry.source} · {entry.author}
+				</p>
 				<ReadingLink url={entry.url} title={entry.title} record={history.record} button />
 			</article>
 		{/key}
@@ -120,21 +127,28 @@
 	}
 	main {
 		--burgundy: #9f3e52;
+		--inset: clamp(10px, 2.6vmin, 18px);
 		height: 100dvh;
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
-		padding: clamp(16px, 5vmin, 48px);
-		background: #f6f1ec;
+		background: #282828;
 		color: #282828;
 		font:
 			400 16px/1.4 Roboto,
 			'Climate Roboto Fallback',
 			Arial,
 			sans-serif;
-		gap: clamp(10px, 2.4vmin, 24px);
 		border-top: 5px solid var(--burgundy);
-		padding-block: clamp(8px, 2.8vmin, 22px);
+	}
+	:global(html:has(.reading-embed)),
+	:global(body:has(.reading-embed)),
+	main.embedded {
+		background: transparent;
+	}
+	article,
+	ul {
+		background: #f6f1ec;
 	}
 	header,
 	footer {
@@ -142,14 +156,15 @@
 		align-items: center;
 		justify-content: space-between;
 		flex: none;
+		padding: var(--inset);
+		color: #fff;
 	}
 	header {
-		padding-bottom: clamp(8px, 2vmin, 18px);
-		border-bottom: 1px solid #cfc5bd;
+		border-bottom: 1px solid rgb(255 255 255 / 20%);
 	}
 	h1 {
 		font:
-			700 clamp(18px, 4vmin, 30px)/1.1 Sectra,
+			700 clamp(20px, 4.6vmin, 28px)/1.1 Sectra,
 			Georgia,
 			serif;
 	}
@@ -158,26 +173,31 @@
 		min-height: 0;
 		overflow: auto;
 		align-content: safe center;
-		padding: 4px 2px;
+		padding: var(--inset);
 	}
 	h2 {
+		color: #000;
 		font-family: Sectra, Georgia, serif;
 		font-weight: 700;
-		line-height: 1.08;
-		font-size: clamp(21px, min(6vw, 8vh), 52px);
+		line-height: 1.12;
+		letter-spacing: -0.012em;
+		font-size: clamp(23px, calc(9vw - 9px), 36px);
 	}
-	.by {
-		font-size: clamp(13px, 2.8vmin, 18px);
-		margin-top: 0.6em;
+	.credit {
+		margin: 0.45rem 0 0;
+		font-size: 13px;
+		color: #59534f;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	footer {
-		border-top: 1px solid #cfc5bd;
-		padding-top: clamp(8px, 2vmin, 18px);
+		border-top: 1px solid rgb(255 255 255 / 20%);
 		font-variant-numeric: tabular-nums;
 		font-weight: 700;
 	}
 	.control {
-		--size: clamp(44px, 8vmin, 56px);
+		--size: clamp(34px, 6vmin, 38px);
 		box-sizing: border-box;
 		display: grid;
 		place-items: center;
@@ -190,8 +210,8 @@
 		color: white;
 	}
 	.control svg {
-		width: 24px;
-		height: 24px;
+		width: 18px;
+		height: 18px;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2;
@@ -199,8 +219,8 @@
 		stroke-linejoin: round;
 	}
 	footer .control {
-		background: #282828;
-		color: white;
+		background: #f6f1ec;
+		color: #282828;
 	}
 	.control:hover {
 		color: white;
@@ -219,13 +239,14 @@
 		flex: 1;
 		min-height: 0;
 		overflow-y: auto;
-		padding: 0 3px;
+		padding: 0 var(--inset);
 		margin: 0;
 	}
 	li + li {
 		border-top: 1px solid #d9cfc7;
 	}
 	li {
+		color: #000;
 		display: block;
 		padding: 13px 0;
 		font:
@@ -237,15 +258,15 @@
 		display: flex;
 	}
 	.views .control {
-		border: 1px solid var(--burgundy);
+		border: 1px solid rgb(255 255 255 / 65%);
 	}
 	.views .control[aria-pressed='false'] {
-		color: var(--burgundy);
+		color: white;
 		background: transparent;
 	}
 	.views .control:focus-visible {
 		z-index: 1;
-		outline-color: #282828;
+		outline-color: white;
 	}
 	.page-count {
 		font-size: clamp(16px, 3.5vmin, 28px);
