@@ -1,5 +1,4 @@
 <script lang="ts">
-	import arrow from '$lib/assets/climate/arrow--white.svg';
 	let {
 		title,
 		url,
@@ -23,7 +22,17 @@
 	onclick={(event) => record(event, url)}
 	onauxclick={(event) => record(event, url)}
 >
-	{#if button}Read more <img src={arrow} width="9" height="15" alt="" />{:else}{title}{/if}
+	{#if button}Read more <svg
+			aria-hidden="true"
+			width="16"
+			height="16"
+			viewBox="0 0 16 16"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
+		>{:else}{title}{/if}
 </a>
 
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
@@ -43,14 +52,14 @@
 		outline-offset: 2px;
 	}
 	.button {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		justify-content: center;
-		justify-self: start;
+		margin-inline-start: auto;
 		width: fit-content;
 		gap: 12px;
 		min-height: 44px;
-		margin-top: 10px;
+		margin-top: 20px;
 		padding: 8px 15px;
 		background: #9f3e52;
 		color: #fff;
