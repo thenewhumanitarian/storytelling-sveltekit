@@ -51,6 +51,29 @@
 	// Let a tall intro scroll far enough to reveal its last button before it sticks.
 	let introHeight = $state(0);
 
+	function pinCreditWhenItFits(footer: HTMLElement) {
+		const content = footer.parentElement!;
+		const intro = content.querySelector<HTMLElement>('.intro')!;
+		function update() {
+			const top = parseFloat(getComputedStyle(intro).top);
+			const bottom = parseFloat(getComputedStyle(content).paddingBottom);
+			footer.classList.toggle(
+				'pinned-credit',
+				top + intro.offsetHeight + footer.offsetHeight + bottom <=
+					document.documentElement.clientHeight
+			);
+		}
+		const observer = new ResizeObserver(update);
+		observer.observe(intro);
+		observer.observe(footer);
+		window.addEventListener('resize', update);
+		update();
+		return () => {
+			observer.disconnect();
+			window.removeEventListener('resize', update);
+		};
+	}
+
 	let { data, form }: PageProps = $props();
 
 	// The webinar page. After 4 December, point the card at the recording (see the card below).
@@ -223,48 +246,53 @@
 		</header>
 
 		<main class="content">
-			<section class="intro" bind:clientHeight={introHeight} style:--intro-h={`${introHeight}px`}>
-				<h1>The Climate Cost of Conflict</h1>
-				<p class="lead">
-					War carries a climate cost that extends far beyond the battlefield and lasts long after
-					the fighting ends.
-				</p>
-				<div class="text">
-					<p>
-						The New Humanitarian’s Climate Cost of Conflict is a multi-year project bringing
-						together data, on-the-ground reporting, and expertise from across the climate,
-						humanitarian, and peacebuilding fields. Together, this work will explore how
-						militarisation and conflict are driving emissions, polluting water and farmland, and
-						disrupting climate adaptation efforts. We connect evidence with the experiences of
-						people living with the fallout, including in crises that rarely make the headlines.
+			<div class="intro-track">
+				<section class="intro" bind:clientHeight={introHeight} style:--intro-h={`${introHeight}px`}>
+					<h1>The Climate Cost of Conflict</h1>
+					<p class="lead">
+						War carries a climate cost that extends far beyond the battlefield and lasts long after
+						the fighting ends.
 					</p>
-					<p>
-						Bookmark this page for ongoing reporting and research, and
-						<Dialog.Trigger class="text-link" onclick={showTips}>get in touch</Dialog.Trigger> to share
-						story ideas, data, or research leads we should be following.
-					</p>
-				</div>
-				<!-- A second way into the webinar, under the text (wide screens; narrow ones show the
+					<div class="text">
+						<p>
+							The New Humanitarian’s Climate Cost of Conflict is a multi-year project bringing
+							together data, on-the-ground reporting, and expertise from across the climate,
+							humanitarian, and peacebuilding fields. Together, this work will explore how
+							militarisation and conflict are driving emissions, polluting water and farmland, and
+							disrupting climate adaptation efforts. We connect evidence with the experiences of
+							people living with the fallout, including in crises that rarely make the headlines.
+						</p>
+						<p>
+							Bookmark this page for ongoing reporting and research, and
+							<Dialog.Trigger class="text-link" onclick={showTips}>get in touch</Dialog.Trigger> to share
+							story ideas, data, or research leads we should be following.
+						</p>
+					</div>
+					<!-- A second way into the webinar, under the text (wide screens; narrow ones show the
 				     webinar card straight after the text anyway). -->
-				<div class="intro-actions">
-					<a class="landing-button intro-cta" href={eventUrl} target="_blank" rel="noopener">
-						Register for the webinar
-						<svg viewBox="0 0 16 16" aria-hidden="true"
-							><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
-						>
-					</a>
-					{#if readingListOn}
-						<Dialog.Trigger class="landing-button quiet-button" onclick={() => (panel = 'reading')}>
-							<svg viewBox="0 0 20 20" aria-hidden="true"
-								><path
-									d="M10 5.2C8.4 4 6.2 3.5 3 3.6v11.6c3.2-.1 5.4.4 7 1.6 1.6-1.2 3.8-1.7 7-1.6V3.6c-3.2-.1-5.4.4-7 1.6Z"
-								/><path d="M10 5.2v11.6" /></svg
+					<div class="intro-actions">
+						<a class="landing-button intro-cta" href={eventUrl} target="_blank" rel="noopener">
+							Register for the webinar
+							<svg viewBox="0 0 16 16" aria-hidden="true"
+								><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
 							>
-							Reading list
-						</Dialog.Trigger>
-					{/if}
-				</div>
-			</section>
+						</a>
+						{#if readingListOn}
+							<Dialog.Trigger
+								class="landing-button quiet-button"
+								onclick={() => (panel = 'reading')}
+							>
+								<svg viewBox="0 0 20 20" aria-hidden="true"
+									><path
+										d="M10 5.2C8.4 4 6.2 3.5 3 3.6v11.6c3.2-.1 5.4.4 7 1.6 1.6-1.2 3.8-1.7 7-1.6V3.6c-3.2-.1-5.4.4-7 1.6Z"
+									/><path d="M10 5.2v11.6" /></svg
+								>
+								Reading list
+							</Dialog.Trigger>
+						{/if}
+					</div>
+				</section>
+			</div>
 
 			<aside class="cards" aria-label="Webinar, letter and getting involved">
 				<!-- After the webinar: "Watch the webinar", "Recorded 4 December 2026", link to the recording. -->
@@ -351,7 +379,7 @@
 				</div>
 			</aside>
 
-			<footer class="footer">
+			<footer class="footer" {@attach pinCreditWhenItFits}>
 				{#key current}
 					<span class="credit"
 						>Photo:
@@ -648,9 +676,11 @@
 	}
 
 	/* Cards: dark glass, like the wall's panels. */
+	.intro-track {
+		grid-area: 1 / 1;
+		align-self: stretch;
+	}
 	.intro {
-		grid-column: 1;
-		grid-row: 1;
 		position: sticky;
 		top: min(
 			calc(var(--masthead-height) + var(--content-top-gap)),
@@ -833,6 +863,13 @@
 		color: rgb(255 255 255 / 75%);
 		font-size: 0.8rem;
 	}
+	@media (width > 960px) {
+		.footer:global(.pinned-credit) {
+			grid-row: 1;
+			position: sticky;
+			bottom: 1.5rem;
+		}
+	}
 	.footer a {
 		color: inherit;
 	}
@@ -919,7 +956,7 @@
 			grid-template-columns: minmax(0, 42rem);
 			justify-content: center;
 		}
-		.intro,
+		.intro-track,
 		.cards,
 		.footer {
 			grid-column: 1;
