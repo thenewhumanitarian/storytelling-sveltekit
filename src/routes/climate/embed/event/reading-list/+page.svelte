@@ -363,7 +363,7 @@
 			gap: 4px;
 		}
 	}
-	@media (max-height: 235px) {
+	@media (max-height: 255px) {
 		header,
 		footer {
 			padding-block: 2px;
