@@ -1,8 +1,8 @@
 <script lang="ts">
 	let status = $state('idle');
 	let deploymentId = $state('');
-	let deploymentUrl = $state('');
-	let pollInterval = $state(null);
+	let pollInterval: ReturnType<typeof setInterval> | undefined;
+	let lookupMessage = $state('');
 
 	async function deploy(event: MouseEvent) {
 		event.preventDefault();
@@ -13,8 +13,7 @@
 
 		if (res.ok) {
 			deploymentId = data.deploymentId;
-			deploymentUrl = data.url;
-			status = 'queued';
+			status = 'QUEUED';
 			startPolling();
 		} else {
 			status = 'error';
@@ -29,28 +28,33 @@
 			return;
 		}
 
-		const res = await fetch(`/api/deploy/${deploymentId}/status`);
-		if (!res.ok) {
-			console.error(await res.text());
+		try {
+			const res = await fetch(`/api/deploy/${encodeURIComponent(deploymentId)}/status`, {
+				headers: { accept: 'application/json' }
+			});
+			const data = await res.json();
+			if (!res.ok) throw new Error(data.message || 'Could not read the deployment status.');
+			status = data.state;
+		} catch (cause) {
 			clearInterval(pollInterval);
-			status = 'error';
+			lookupMessage =
+				cause instanceof Error ? cause.message : 'Could not read the deployment status.';
+			status = 'lookup-error';
 			return;
 		}
-
-		const data = await res.json();
-		console.log('✅ Deployment status response:', data);
-		status = data.state;
 
 		if (
-			!['INITIALIZING', 'QUEUED', 'BUILDING', 'READY', 'ERROR', 'CANCELED'].includes(data.state)
+			!['INITIALIZING', 'QUEUED', 'BUILDING', 'READY', 'ERROR', 'CANCELED', 'BLOCKED'].includes(
+				status
+			)
 		) {
-			console.warn('⚠️ Unknown status:', data.state);
+			console.warn('⚠️ Unknown status:', status);
 			status = 'error';
 			clearInterval(pollInterval);
 			return;
 		}
 
-		if (['READY', 'ERROR', 'CANCELED'].includes(data.state)) {
+		if (['READY', 'ERROR', 'CANCELED', 'BLOCKED'].includes(status)) {
 			clearInterval(pollInterval);
 		}
 	}
@@ -58,10 +62,6 @@
 	function startPolling() {
 		pollInterval = setInterval(checkStatus, 4000);
 	}
-
-	$effect(() => {
-		console.log('Status changed:', status);
-	});
 </script>
 
 <div class="flex h-screen w-screen flex-col items-center justify-center gap-4 bg-gray-100">
@@ -91,6 +91,10 @@
 		<p>🏗️ Deployment in progress...</p>
 	{:else if status.toLocaleUpperCase() === 'READY'}
 		<p>✅ Deployment successful!</p>
+	{:else if status === 'BLOCKED'}
+		<p>Vercel blocked this deployment.</p>
+	{:else if status === 'lookup-error'}
+		<p role="alert">{lookupMessage}</p>
 	{:else if status.toLocaleUpperCase() === 'ERROR'}
 		<p style="color: red;">❌ Deployment failed</p>
 	{:else if status.toLocaleUpperCase() === 'CANCELED'}

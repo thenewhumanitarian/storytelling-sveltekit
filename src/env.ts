@@ -35,6 +35,7 @@ export const variables = defineEnvVars({
 	MINIMAX_BASE_URL: optional,
 	OPENROUTER_API_KEY: optional,
 	THAURA_API_KEY: optional,
+	TNH_DEPLOYMENT_READ_TOKEN: optional,
 	VERCEL_DEPLOY_HOOK: optional,
 	VERCEL_PROJECT_ID: optional,
 	VERCEL_TEAM_ID: optional,
