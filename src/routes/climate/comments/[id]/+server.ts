@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { climateDataService } from '$lib/server/climate';
+import { climateDataService } from '#lib/server/climate.ts';
 import type { RequestHandler } from './$types';
 
 const uuid = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { storyblokEditable } from '@storyblok/svelte';
 	const { blok, singleObject } = $props();
-	import { PUBLIC_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BASE_URL } from '$app/env/public';
 
-	import ScrapBookPaper from '$lib/components/projects/LebanonDisplaced/ScrapBookPaper.svelte';
+	import ScrapBookPaper from '#lib/components/projects/LebanonDisplaced/ScrapBookPaper.svelte';
 
-	import { isArabic } from '$lib/utils/storyblok'; // Function to detect Storyblok language
+	import { isArabic } from '#lib/utils/storyblok.ts'; // Function to detect Storyblok language
 	let isRtl = $derived(isArabic());
 
 	let baseUrl = (PUBLIC_BASE_URL || 'https://localhost:5173').replace(/\/$/, '');

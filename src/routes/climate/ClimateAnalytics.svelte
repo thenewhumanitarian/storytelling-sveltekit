@@ -12,8 +12,8 @@
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { CLIMATE_HOST } from '$lib/climate-site';
-	import { installPosthogSnippet } from '$lib/posthog-snippet.js';
+	import { CLIMATE_HOST } from '#lib/climate-site.ts';
+	import { installPosthogSnippet } from '#lib/posthog-snippet.js';
 
 	// Public browser IDs, the same ones thenewhumanitarian.org serves in its own pages.
 	const GA4_ID = 'G-CN7NT4K7P4';

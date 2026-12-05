@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { inview } from 'svelte-inview';
 	import type { ObserverEventDetails, Options } from 'svelte-inview';
-	import { createIsRtlStore } from '$lib/utils/storyblok';
+	import { createIsRtlStore } from '#lib/utils/storyblok.ts';
 	const isRtl = createIsRtlStore();
 
 	interface Props {

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { EventMeta, EventContent } from '$lib/events/types';
-	import { absoluteAssetUrl, eventCanonicalUrl, jsonLdScript } from '$lib/events/seo';
+	import type { EventMeta, EventContent } from '#lib/events/types.ts';
+	import { absoluteAssetUrl, eventCanonicalUrl, jsonLdScript } from '#lib/events/seo.ts';
 
 	interface Props {
 		meta: EventMeta;

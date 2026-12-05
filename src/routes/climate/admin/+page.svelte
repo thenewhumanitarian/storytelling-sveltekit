@@ -3,8 +3,8 @@
 	import { invalidate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { publicPath } from '$lib/climate-site';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import { publicPath } from '#lib/climate-site.ts';
+	import type { SubmitFunction } from '$app/forms';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();

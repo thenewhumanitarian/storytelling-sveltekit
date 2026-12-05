@@ -1,22 +1,17 @@
 <script>
 	import { getContext } from 'svelte';
 
-	import {
-		PUBLIC_BASE_URL,
-		PUBLIC_LDD_AR_BASE_PATH,
-		PUBLIC_LDD_EN_BASE_PATH
-	} from '$env/static/public';
+	import { PUBLIC_BASE_URL } from '$app/env/public';
+	import { diaryPath } from './diary-path';
 
 	const lang = getContext('lang');
 	const isRtl = lang === 'ar';
 
 	const baseUrl = (PUBLIC_BASE_URL || '').replace(/\/$/, '');
 
-	const aboutLink = isRtl
-		? `${baseUrl}${PUBLIC_LDD_AR_BASE_PATH}/home/#about`
-		: `${baseUrl}${PUBLIC_LDD_EN_BASE_PATH}/home/#about`;
+	const aboutLink = `${baseUrl}${diaryPath(isRtl ? 'ar' : 'en')}#about`;
 
-	import FadeIn from '$lib/components/animations/FadeIn.svelte';
+	import FadeIn from '#lib/components/animations/FadeIn.svelte';
 </script>
 
 <footer

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { EventSpeaker } from '$lib/events/types';
-	import EventResponsiveImage from '$lib/components/events/EventResponsiveImage.svelte';
+	import type { EventSpeaker } from '#lib/events/types.ts';
+	import EventResponsiveImage from '#lib/components/events/EventResponsiveImage.svelte';
 
 	interface Props {
 		speaker?: EventSpeaker;

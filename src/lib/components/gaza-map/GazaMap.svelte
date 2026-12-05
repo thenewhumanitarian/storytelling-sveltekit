@@ -2,10 +2,10 @@
 	import { onMount } from 'svelte';
 	import mapboxgl from 'mapbox-gl';
 	import 'mapbox-gl/dist/mapbox-gl.css';
-	import GazaCards from '$lib/components/gaza-map/GazaCards.svelte';
+	import GazaCards from '#lib/components/gaza-map/GazaCards.svelte';
 	import type { IncidentData } from './types';
 	import GazaOverlay from './GazaOverlay.svelte';
-	import gazaBoundariesUrl from '$lib/data/gaza-map/gaza-boundaries.geojson?url';
+	import gazaBoundariesUrl from '#lib/data/gaza-map/gaza-boundaries.geojson?url';
 	const DEFAULT_MAP_ZOOM = 10;
 	const ZOOM_ZOOM = 13;
 	const MAPBOX_STYLE = 'mapbox://styles/mapbox/light-v11';

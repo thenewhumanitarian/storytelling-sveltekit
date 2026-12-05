@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { autoPublishEnabled } from '$lib/server/climate-ai';
-import { climateDataService, commentsOpen, type AdminStatus } from '$lib/server/climate';
-import { publicPath } from '$lib/climate-site';
+import { autoPublishEnabled } from '#lib/server/climate-ai.ts';
+import { climateDataService, commentsOpen, type AdminStatus } from '#lib/server/climate.ts';
+import { publicPath } from '#lib/climate-site.ts';
 import {
 	adminConfigured,
 	endSession,
@@ -10,7 +10,7 @@ import {
 	recordFailedLogin,
 	startSession,
 	throttled
-} from '$lib/server/climate-admin';
+} from '#lib/server/climate-admin.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const uuid = /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i;

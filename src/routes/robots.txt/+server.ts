@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { CLIMATE_ORIGIN, isClimateHost } from '$lib/climate-site';
+import { CLIMATE_ORIGIN, isClimateHost } from '#lib/climate-site.ts';
 
 /**
  * robots.txt per host (it used to be a static file, which every host shared). The climate

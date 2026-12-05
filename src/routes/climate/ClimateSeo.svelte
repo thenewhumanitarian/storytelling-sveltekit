@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
 	import { page } from '$app/state';
-	import { canonicalUrl, isClimateHost } from '$lib/climate-site';
+	import { canonicalUrl, isClimateHost } from '#lib/climate-site.ts';
 
 	type Props = {
 		/** The page's own name, as in og:title. The <title> adds " | The New Humanitarian". */

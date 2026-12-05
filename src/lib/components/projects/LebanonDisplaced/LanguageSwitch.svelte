@@ -1,21 +1,14 @@
-<script>
-	import { page } from '$app/stores';
-	import { PUBLIC_LDD_EN_BASE_PATH, PUBLIC_LDD_AR_BASE_PATH } from '$env/static/public';
+<script lang="ts">
+	import { page } from '$app/state';
+	import { diaryPath } from './diary-path';
 
-	// Reactive current path
-	$: currentPath = $page.url.pathname;
+	const isArabic = $derived(page.route.id?.includes('/ar/'));
+	const englishUrl = $derived(diaryPath('en', page.params.slug));
+	const arabicUrl = $derived(diaryPath('ar', page.params.slug));
 
-	$: englishUrl = currentPath.startsWith(PUBLIC_LDD_AR_BASE_PATH)
-		? currentPath.replace(PUBLIC_LDD_AR_BASE_PATH, PUBLIC_LDD_EN_BASE_PATH)
-		: currentPath;
-
-	$: arabicUrl = currentPath.startsWith(PUBLIC_LDD_AR_BASE_PATH)
-		? currentPath
-		: currentPath.replace(PUBLIC_LDD_EN_BASE_PATH, PUBLIC_LDD_AR_BASE_PATH);
-
-	function handleChange(event) {
+	function handleChange(event: Event) {
 		event.preventDefault();
-		if (event.target?.value) {
+		if (event.target instanceof HTMLSelectElement && event.target.value) {
 			window.location.href = event.target.value;
 		}
 	}
@@ -28,7 +21,7 @@
 		class="appearance-none bg-transparent px-3 py-2 pr-6 text-xs text-lebblack focus:border-burgundy focus:outline-hidden focus:ring-2 focus:ring-burgundy sm:pr-8 sm:text-base cursor-pointer"
 		onchange={handleChange}
 	>
-		<option value={englishUrl} selected={currentPath === englishUrl}>English</option>
-		<option value={arabicUrl} selected={currentPath === arabicUrl}>العربية</option>
+		<option value={englishUrl} selected={!isArabic}>English</option>
+		<option value={arabicUrl} selected={isArabic}>العربية</option>
 	</select>
 </nav>

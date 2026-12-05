@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { climateDataService } from '$lib/server/climate';
-import { isAdmin } from '$lib/server/climate-admin';
+import { climateDataService } from '#lib/server/climate.ts';
+import { isAdmin } from '#lib/server/climate-admin.ts';
 import type { RequestHandler } from './$types';
 
 const columns = [

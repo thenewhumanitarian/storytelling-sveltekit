@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { analyse, type WallTerm } from '$lib/server/climate-ai';
-import { climateDataService } from '$lib/server/climate';
+import { analyse, type WallTerm } from '#lib/server/climate-ai.ts';
+import { climateDataService } from '#lib/server/climate.ts';
 import type { RequestHandler } from './$types';
 
 const headers = { 'cache-control': 'no-store' };

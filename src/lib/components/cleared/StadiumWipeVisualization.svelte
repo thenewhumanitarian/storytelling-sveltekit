@@ -8,7 +8,7 @@
 	 *
 	 * Wipe uses CSS clip-path driven by scroll progress within step 2.
 	 */
-	import placeholderData from '$lib/data/cleared/image-placeholders.json';
+	import placeholderData from '#lib/data/cleared/image-placeholders.json';
 
 	function getSrcset(src: string): string {
 		const meta = (placeholderData as Record<string, any>)[src];

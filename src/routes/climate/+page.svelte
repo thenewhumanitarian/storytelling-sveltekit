@@ -21,7 +21,7 @@
 
 	// Tammam's portrait: square, black and white (made with sharp from his author photo).
 	const portraitFiles = import.meta.glob<string>(
-		'$lib/assets/climate/people/tammam-*.{avif,webp}',
+		'/src/lib/assets/climate/people/tammam-*.{avif,webp}',
 		{
 			eager: true,
 			query: '?url',

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { storyblokEditable } from '@storyblok/svelte';
-	import { openLightbox } from '$lib/stores/lightbox';
-	import ScrapBookPaper from '$lib/components/projects/LebanonDisplaced/ScrapBookPaper.svelte';
+	import { openLightbox } from '#lib/stores/lightbox.ts';
+	import ScrapBookPaper from '#lib/components/projects/LebanonDisplaced/ScrapBookPaper.svelte';
 
 	const { blok } = $props();
 

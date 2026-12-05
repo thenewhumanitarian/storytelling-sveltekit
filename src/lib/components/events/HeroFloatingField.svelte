@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { HeroArtifact } from '$lib/events/who-owns-the-narrative/hero-artifacts';
-	import { cn } from '$lib/utils/cn';
+	import type { HeroArtifact } from '#lib/events/who-owns-the-narrative/hero-artifacts.ts';
+	import { cn } from '#lib/utils/cn.ts';
 
 	interface MasonryTile extends HeroArtifact {
 		gridX: number;

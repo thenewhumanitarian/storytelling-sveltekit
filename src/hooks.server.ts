@@ -1,7 +1,8 @@
+import type { Handle } from '@sveltejs/kit/hooks';
 import { redirect } from '@sveltejs/kit';
-import { CLIMATE_ORIGIN, FORMER_HOST, subdomainPath } from '$lib/climate-site';
+import { CLIMATE_ORIGIN, FORMER_HOST, subdomainPath } from '#lib/climate-site.ts';
 
-export async function handle({ event, resolve }) {
+export const handle: Handle = async ({ event, resolve }) => {
 	// The climate pages moved from interactive to their own subdomain: send readers (and search
 	// engines) there for good. Page loads only (GET/HEAD); form posts and embeds stay where they
 	// are, so a tab left open and the iframes on thenewhumanitarian.org keep working.
@@ -14,7 +15,9 @@ export async function handle({ event, resolve }) {
 	) {
 		// The landing page's old address goes straight to its new one.
 		const path = url.pathname.replace(/^\/climate\/landing\/?$/, '/climate');
-		redirect(301, `${CLIMATE_ORIGIN}${subdomainPath(path)}${url.search}`);
+		redirect(301, `${CLIMATE_ORIGIN}${subdomainPath(path)}${url.search}`, {
+			external: [CLIMATE_ORIGIN]
+		});
 	}
 
 	const response = await resolve(event);
@@ -37,4 +40,4 @@ export async function handle({ event, resolve }) {
 	}
 
 	return response;
-}
+};

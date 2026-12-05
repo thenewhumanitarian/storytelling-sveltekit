@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 
 	import { storyblokEditable } from '@storyblok/svelte';
-	import { openLightbox } from '$lib/stores/lightbox';
+	import { openLightbox } from '#lib/stores/lightbox.ts';
 
 	interface Props {
 		blok: any;

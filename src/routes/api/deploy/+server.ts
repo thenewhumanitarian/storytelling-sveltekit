@@ -4,7 +4,7 @@ import {
 	VERCEL_TOKEN,
 	VERCEL_PROJECT_ID,
 	VERCEL_TEAM_ID
-} from '$env/static/private';
+} from '$app/env/private';
 
 export async function POST({ cookies }) {
 	if (cookies.get('session') !== 'authenticated') {

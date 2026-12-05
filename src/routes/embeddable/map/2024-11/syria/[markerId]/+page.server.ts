@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { env as publicEnv } from '$env/dynamic/public';
+import { PUBLIC_MAPBOX_TOKEN } from '$app/env/public';
 
 export const load: PageServerLoad = async () => {
 	return {
-		mapboxToken: publicEnv.PUBLIC_MAPBOX_TOKEN ?? ''
+		mapboxToken: PUBLIC_MAPBOX_TOKEN ?? ''
 	};
 };

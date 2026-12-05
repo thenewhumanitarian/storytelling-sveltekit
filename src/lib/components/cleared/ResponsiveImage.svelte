@@ -1,5 +1,5 @@
 <script lang="ts">
-	import placeholderData from '$lib/data/cleared/image-placeholders.json';
+	import placeholderData from '#lib/data/cleared/image-placeholders.json';
 
 	interface Props {
 		src: string;

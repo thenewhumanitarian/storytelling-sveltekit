@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { PUBLIC_GA4_ID } from '$env/static/public';
+	import { PUBLIC_GA4_ID } from '$app/env/public';
 
 	const isProduction = import.meta.env.MODE === 'production';
 	const shouldEmbedGA = isProduction && PUBLIC_GA4_ID;

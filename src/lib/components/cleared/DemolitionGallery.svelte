@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { inview } from 'svelte-inview';
-	import { openLightbox } from '$lib/stores/lightbox';
+	import { openLightbox } from '#lib/stores/lightbox.ts';
 	import ResponsiveImage from './ResponsiveImage.svelte';
 
 	let visible = $state(false);

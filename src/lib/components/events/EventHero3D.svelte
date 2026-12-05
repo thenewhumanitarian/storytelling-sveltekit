@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { EventMeta, EventSpeaker } from '$lib/events/types';
-	import type { EventCheckoutConfig } from '$lib/events/eventbrite';
-	import { reveal } from '$lib/attachments/reveal';
-	import RegisterCTA from '$lib/components/events/RegisterCTA.svelte';
+	import type { EventMeta, EventSpeaker } from '#lib/events/types.ts';
+	import type { EventCheckoutConfig } from '#lib/events/eventbrite.ts';
+	import { reveal } from '#lib/attachments/reveal.ts';
+	import RegisterCTA from '#lib/components/events/RegisterCTA.svelte';
 
 	interface Props {
 		meta: EventMeta;

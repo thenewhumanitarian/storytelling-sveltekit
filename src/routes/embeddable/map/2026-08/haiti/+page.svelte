@@ -1,10 +1,10 @@
 <script lang="ts">
-	import HaitiMap from '$lib/components/haiti-map/HaitiMap.svelte';
-	import Timeline from '$lib/components/haiti-map/HaitiTimeline.svelte';
-	import HaitiCards from '$lib/components/haiti-map/HaitiCards.svelte';
+	import HaitiMap from '#lib/components/haiti-map/HaitiMap.svelte';
+	import Timeline from '#lib/components/haiti-map/HaitiTimeline.svelte';
+	import HaitiCards from '#lib/components/haiti-map/HaitiCards.svelte';
 	import { onMount } from 'svelte';
-	import type { HaitiLang } from '$lib/components/haiti-map/copy';
-	import { withActiveLanguage } from '$lib/components/haiti-map/copy';
+	import type { HaitiLang } from '#lib/components/haiti-map/copy.ts';
+	import { withActiveLanguage } from '#lib/components/haiti-map/copy.ts';
 
 	let { data } = $props();
 	const incidentsData = $derived(data.incidentsData);

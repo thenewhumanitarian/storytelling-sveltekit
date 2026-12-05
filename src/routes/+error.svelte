@@ -1,5 +1,5 @@
 <script lang="ts">
-	import NotFoundPage from '$lib/components/NotFoundPage.svelte';
+	import NotFoundPage from '#lib/components/NotFoundPage.svelte';
 	import { page } from '$app/state';
 
 	let { error, status: statusProp }: { error: App.Error; status?: number } = $props();

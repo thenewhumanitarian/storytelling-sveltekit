@@ -1,5 +1,5 @@
 <script lang="ts">
-	import placeholderData from '$lib/data/events/image-placeholders.json';
+	import placeholderData from '#lib/data/events/image-placeholders.json';
 
 	interface ImageMeta {
 		placeholder: string;

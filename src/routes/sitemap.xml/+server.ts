@@ -1,6 +1,6 @@
-import { getBaseUrl } from '$lib/events/seo';
-import { getEventSlugs } from '$lib/events/registry';
-import { canonicalUrl, isClimateHost } from '$lib/climate-site';
+import { getBaseUrl } from '#lib/events/seo.ts';
+import { getEventSlugs } from '#lib/events/registry.ts';
+import { canonicalUrl, isClimateHost } from '#lib/climate-site.ts';
 import type { RequestHandler } from './$types';
 
 const STATIC_PATHS = [

@@ -6,9 +6,9 @@
 	const pageRoute = page.route.id;
 	const lang = pageRoute && pageRoute.includes('/ar/') ? 'ar' : 'en';
 
-	import HeaderComponent from '$lib/components/projects/LebanonDisplaced/HeaderComponent.svelte';
-	import FooterComponent from '$lib/components/projects/LebanonDisplaced/FooterComponent.svelte';
-	import Lightbox from '$lib/components/projects/LebanonDisplaced/Lightbox.svelte';
+	import HeaderComponent from '#lib/components/projects/LebanonDisplaced/HeaderComponent.svelte';
+	import FooterComponent from '#lib/components/projects/LebanonDisplaced/FooterComponent.svelte';
+	import Lightbox from '#lib/components/projects/LebanonDisplaced/Lightbox.svelte';
 
 	setContext('lang', lang);
 

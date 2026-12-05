@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { PUBLIC_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BASE_URL } from '$app/env/public';
 	import type { HaitiLang } from './copy';
 	import { copy } from './copy';
-	let { onClose, lang = 'en' } = $props<{ onClose: () => void; lang?: HaitiLang }>();
+	let { onClose, lang = 'en' }: { onClose: () => void; lang?: HaitiLang } = $props();
 	let copied = $state(false);
 	const text = $derived(copy[lang === 'fr' ? 'fr' : 'en']);
 	// Build base URL from env and ensure no trailing slash

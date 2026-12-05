@@ -1,9 +1,9 @@
 import { parse } from 'csv-parse/sync';
 import type { PageServerLoad } from './$types';
-import type { IncidentData } from '$lib/components/gaza-map/types';
-import { dev } from '$app/environment';
-import { env as publicEnv } from '$env/dynamic/public';
-import { PUBLIC_BASE_URL } from '$env/static/public';
+import type { IncidentData } from '#lib/components/gaza-map/types.ts';
+import { dev } from '$app/env';
+import { PUBLIC_MAPBOX_TOKEN } from '$app/env/public';
+import { PUBLIC_BASE_URL } from '$app/env/public';
 
 // Helper to calculate ISO week number + year
 function getISOWeekYearString(date: Date): string {
@@ -290,7 +290,7 @@ async function loadCachedData(): Promise<{
 }> {
 	try {
 		console.log('📦 Attempting to load cached data...');
-		const cachedData = await import('$lib/data/gaza-map/cached-incidents.json');
+		const cachedData = await import('#lib/data/gaza-map/cached-incidents.json');
 		console.log('📦 Cached data loaded successfully:', {
 			recordCount: cachedData.default.incidentsData?.length || 0,
 			lastUpdated: cachedData.default.lastUpdated,
@@ -352,7 +352,7 @@ export const load: PageServerLoad = async () => {
 	console.log('🚀 Starting page load function');
 
 	// Read at request time so Vercel runtime env vars work even when missing at build time.
-	const mapboxToken = publicEnv.PUBLIC_MAPBOX_TOKEN ?? '';
+	const mapboxToken = PUBLIC_MAPBOX_TOKEN ?? '';
 
 	// Run sheet accessibility test
 	await debugSheetAccess();

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { StoryblokComponent, useStoryblokBridge } from '@storyblok/svelte';
-	import { reinitStoryblok } from '$lib/utils/storyblok';
-	import SEO from '$lib/components/projects/LebanonDisplaced/SEO.svelte';
-	import HorizontalScroll from '$lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte';
+	import { reinitStoryblok } from '#lib/utils/storyblok.ts';
+	import SEO from '#lib/components/projects/LebanonDisplaced/SEO.svelte';
+	import HorizontalScroll from '#lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte';
 
 	export let data;
 	let { story, relatedDiaries } = data;

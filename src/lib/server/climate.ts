@@ -1,9 +1,13 @@
 import { createHmac, randomBytes } from 'node:crypto';
-import { env } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
+import {
+	CLIMATE_BLOCKED_PHRASES,
+	CLIMATE_SUPABASE_SECRET_KEY,
+	CLIMATE_SUPABASE_URL
+} from '$app/env/private';
+import { PUBLIC_CLIMATE_SUPABASE_PUBLISHABLE_KEY } from '$app/env/public';
 import type { Cookies } from '@sveltejs/kit';
 import type { Moderation } from './climate-ai';
-import { cookiePath } from '$lib/climate-site';
+import { cookiePath } from '#lib/climate-site.ts';
 
 export interface WallEntry {
 	id: string;
@@ -113,8 +117,8 @@ export async function commentsOpen(service: { settings: () => Promise<ClimateSet
 }
 
 export function climateRealtimeConfig() {
-	const key = publicEnv.PUBLIC_CLIMATE_SUPABASE_PUBLISHABLE_KEY;
-	const url = env.CLIMATE_SUPABASE_URL && URL.parse(env.CLIMATE_SUPABASE_URL);
+	const key = PUBLIC_CLIMATE_SUPABASE_PUBLISHABLE_KEY;
+	const url = CLIMATE_SUPABASE_URL && URL.parse(CLIMATE_SUPABASE_URL);
 	if (!key || !/^sb_publishable_[A-Za-z0-9_-]+$/.test(key) || !url || url.protocol !== 'https:') {
 		return null;
 	}
@@ -131,7 +135,7 @@ function climateWords(text: string) {
 }
 
 export function matchesBlockedClimatePhrase(message: string) {
-	const configured = env.CLIMATE_BLOCKED_PHRASES;
+	const configured = CLIMATE_BLOCKED_PHRASES;
 	if (!configured) return false;
 
 	const phrases: unknown = JSON.parse(configured);
@@ -153,8 +157,8 @@ class ClimateRequestError extends Error {
 }
 
 export function climateDataService(fetch: typeof globalThis.fetch) {
-	const url = env.CLIMATE_SUPABASE_URL;
-	const secret = env.CLIMATE_SUPABASE_SECRET_KEY;
+	const url = CLIMATE_SUPABASE_URL;
+	const secret = CLIMATE_SUPABASE_SECRET_KEY;
 	if (!url || !secret?.startsWith('sb_secret_')) return null;
 	const credentials = { url, secret };
 

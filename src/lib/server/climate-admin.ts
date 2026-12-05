@@ -1,8 +1,12 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
-import { dev } from '$app/environment';
-import { env } from '$env/dynamic/private';
+import { dev } from '$app/env';
+import {
+	CLIMATE_ADMIN_PASS,
+	CLIMATE_ADMIN_USER,
+	CLIMATE_SUPABASE_SECRET_KEY
+} from '$app/env/private';
 import type { Cookies } from '@sveltejs/kit';
-import { cookiePath } from '$lib/climate-site';
+import { cookiePath } from '#lib/climate-site.ts';
 
 /**
  * Username + password access to /climate/admin, from CLIMATE_ADMIN_USER and CLIMATE_ADMIN_PASS.
@@ -17,13 +21,13 @@ const maxAttempts = 8;
 const attempts = new Map<string, number[]>();
 
 export function adminConfigured() {
-	return Boolean(env.CLIMATE_ADMIN_USER) && (env.CLIMATE_ADMIN_PASS ?? '').length >= 12;
+	return Boolean(CLIMATE_ADMIN_USER) && (CLIMATE_ADMIN_PASS ?? '').length >= 12;
 }
 
 function signingKey() {
 	return createHash('sha256')
 		.update(
-			`climate-admin:${env.CLIMATE_ADMIN_USER}:${env.CLIMATE_ADMIN_PASS}:${env.CLIMATE_SUPABASE_SECRET_KEY ?? ''}`
+			`climate-admin:${CLIMATE_ADMIN_USER}:${CLIMATE_ADMIN_PASS}:${CLIMATE_SUPABASE_SECRET_KEY ?? ''}`
 		)
 		.digest();
 }
@@ -64,9 +68,9 @@ export function credentialsMatch(user: string, password: string) {
 	// Evaluate both so timing doesn't reveal which one was wrong. Usernames ignore case.
 	const userOk = same(
 		digest(user.trim().toLowerCase()),
-		digest((env.CLIMATE_ADMIN_USER ?? '').trim().toLowerCase())
+		digest((CLIMATE_ADMIN_USER ?? '').trim().toLowerCase())
 	);
-	const passOk = same(digest(password), digest(env.CLIMATE_ADMIN_PASS ?? ''));
+	const passOk = same(digest(password), digest(CLIMATE_ADMIN_PASS ?? ''));
 	return userOk && passOk;
 }
 

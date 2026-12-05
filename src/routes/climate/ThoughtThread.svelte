@@ -113,7 +113,7 @@
 
 	async function load() {
 		try {
-			const response = await fetch(resolve(`/climate/comments/${entry.id}`), { cache: 'no-store' });
+			const response = await fetch(resolve('/climate/comments/[id]', { id: entry.id }), { cache: 'no-store' });
 			const result: { comments: Comment[]; unavailable?: boolean } = await response.json();
 			const grew = result.comments.length > comments.length;
 			comments = result.comments;

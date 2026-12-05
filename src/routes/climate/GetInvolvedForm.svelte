@@ -2,7 +2,7 @@
 	/*
 	 * "Get involved": a private tips form for the research team. Used on the /climate landing page and on
 	 * its own at /climate/embed/forms/get-involved (for an iframe in Drupal). Both routes run the
-	 * same "tip" action from $lib/server/climate-tips.
+	 * same "tip" action from #lib/server/climate-tips.ts.
 	 */
 	import { enhance } from '$app/forms';
 

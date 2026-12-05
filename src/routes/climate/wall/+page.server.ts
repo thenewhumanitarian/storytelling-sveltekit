@@ -6,9 +6,9 @@ import {
 	climateRealtimeConfig,
 	matchesBlockedClimatePhrase,
 	setClimateReactor
-} from '$lib/server/climate';
-import { analyse, autoPublishEnabled, normalisedTerm } from '$lib/server/climate-ai';
-import { checkStamp, formStamp, looksAutomated, takeAiBudget } from '$lib/server/climate-guard';
+} from '#lib/server/climate.ts';
+import { analyse, autoPublishEnabled, normalisedTerm } from '#lib/server/climate-ai.ts';
+import { checkStamp, formStamp, looksAutomated, takeAiBudget } from '#lib/server/climate-guard.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const topics = new Set(['water', 'land', 'rebuilding', 'adaptation']);

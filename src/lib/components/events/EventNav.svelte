@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { EventMeta } from '$lib/events/types';
-	import type { EventCheckoutConfig } from '$lib/events/eventbrite';
-	import RegisterCTA from '$lib/components/events/RegisterCTA.svelte';
-	import ShareIcons from '$lib/components/icons/ShareIcons.svelte';
-	import { cn } from '$lib/utils/cn';
+	import type { EventMeta } from '#lib/events/types.ts';
+	import type { EventCheckoutConfig } from '#lib/events/eventbrite.ts';
+	import RegisterCTA from '#lib/components/events/RegisterCTA.svelte';
+	import ShareIcons from '#lib/components/icons/ShareIcons.svelte';
+	import { cn } from '#lib/utils/cn.ts';
 
 	interface Props {
 		meta: EventMeta;

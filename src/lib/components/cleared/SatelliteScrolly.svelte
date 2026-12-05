@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import placeholderData from '$lib/data/cleared/image-placeholders.json';
+	import placeholderData from '#lib/data/cleared/image-placeholders.json';
 
 	function getSrcset(src: string): string {
 		const meta = (placeholderData as Record<string, any>)[src];

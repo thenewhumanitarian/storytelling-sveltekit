@@ -1,5 +1,5 @@
 import { readable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Creates a reactive store that tracks whether the viewport matches a mobile breakpoint.

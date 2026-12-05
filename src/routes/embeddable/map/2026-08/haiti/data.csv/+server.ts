@@ -1,5 +1,5 @@
-import { loadHaitiData } from '$lib/server/haiti-data';
-import { publicCsv } from '$lib/components/haiti-map/public-data';
+import { loadHaitiData } from '#lib/server/haiti-data.ts';
+import { publicCsv } from '#lib/components/haiti-map/public-data.ts';
 
 export async function GET() {
 	const { incidentsData } = await loadHaitiData();

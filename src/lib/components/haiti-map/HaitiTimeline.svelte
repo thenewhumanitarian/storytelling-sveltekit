@@ -8,7 +8,7 @@
 	import HaitiDailyCalendar from './HaitiDailyCalendar.svelte';
 	import type { CalendarDay } from './daily-calendar';
 	import { summariseIncidents } from './data';
-	import HaitiEmbedModal from '$lib/components/haiti-map/HaitiEmbedModal.svelte';
+	import HaitiEmbedModal from '#lib/components/haiti-map/HaitiEmbedModal.svelte';
 	import type { HaitiLang } from './copy';
 	import { copy, explosiveDroneLabel } from './copy';
 	import { formatHaitiDate, formatHaitiShortDate, parseHaitiDate } from './dates';

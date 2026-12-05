@@ -7,7 +7,7 @@
 	import 'swiper/css/pagination';
 	import 'swiper/css/zoom';
 
-	import { lightboxItems, currentIndex } from '$lib/stores/lightbox';
+	import { lightboxItems, currentIndex } from '#lib/stores/lightbox.ts';
 
 	const lang = getContext('lang');
 	const isRtl = lang === 'ar';

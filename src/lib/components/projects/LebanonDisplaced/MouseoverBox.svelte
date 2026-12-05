@@ -2,7 +2,7 @@
 	import { getContext } from 'svelte';
 	import { storyblokEditable } from '@storyblok/svelte';
 
-	import FadeIn from '$lib/components/animations/FadeIn.svelte';
+	import FadeIn from '#lib/components/animations/FadeIn.svelte';
 	import RichText from './RichText.svelte';
 
 	const lang = getContext('lang') as string;

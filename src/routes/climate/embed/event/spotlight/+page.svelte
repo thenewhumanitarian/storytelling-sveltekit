@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { onMount } from 'svelte';
-	import { CLIMATE_ORIGIN } from '$lib/climate-site';
+	import { CLIMATE_ORIGIN } from '#lib/climate-site.ts';
 	import { backdrops } from '../../../backdrops';
 	import { webinar } from '../../../event';
 

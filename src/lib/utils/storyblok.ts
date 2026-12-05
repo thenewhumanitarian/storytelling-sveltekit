@@ -32,7 +32,7 @@ declare global {
 		__storyblokInitialized?: boolean;
 	}
 }
-import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$env/static/public';
+import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$app/env/public';
 
 // Import the getContext function from Svelte
 import { getContext } from 'svelte';
@@ -44,27 +44,27 @@ import { readable, derived } from 'svelte/store';
 import { storyblokEditable, useStoryblokApi, apiPlugin, storyblokInit } from '@storyblok/svelte';
 
 // Static imports are safe for prerendering
-import Page from '$lib/components/projects/LebanonDisplaced/Page.svelte';
-import DetailPage from '$lib/components/projects/LebanonDisplaced/DetailPage.svelte';
-import ContentWrapper from '$lib/components/projects/LebanonDisplaced/ContentWrapper.svelte';
-import IntroView from '$lib/components/projects/LebanonDisplaced/IntroView.svelte';
-import IntroObject from '$lib/components/projects/LebanonDisplaced/IntroObject.svelte';
-import HorizontalScrollWrapper from '$lib/components/projects/LebanonDisplaced/HorizontalScrollWrapper.svelte';
-import StoryGrid from '$lib/components/projects/LebanonDisplaced/StoryGridWrapper.svelte';
-import StoryGridPanel from '$lib/components/projects/LebanonDisplaced/StoryGridPanel.svelte';
-import FadeIn from '$lib/components/projects/LebanonDisplaced/FadeIn.svelte';
-import MouseoverBox from '$lib/components/projects/LebanonDisplaced/MouseoverBox.svelte';
-import RichText from '$lib/components/projects/LebanonDisplaced/RichText.svelte';
-import MediaElement from '$lib/components/projects/LebanonDisplaced/MediaElement.svelte';
-import SoundCite from '$lib/components/projects/LebanonDisplaced/SoundCite.svelte';
-import InlineImage from '$lib/components/projects/LebanonDisplaced/InlineImage.svelte';
-import HorizontalSpacer from '$lib/components/projects/LebanonDisplaced/HorizontalSpacer.svelte';
-import HorizontalScroll from '$lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte';
-import TextAnnotation from '$lib/components/projects/LebanonDisplaced/TextAnnotation.svelte';
-import MailchimpForm from '$lib/components/projects/LebanonDisplaced/MCForm.svelte';
+import Page from '#lib/components/projects/LebanonDisplaced/Page.svelte';
+import DetailPage from '#lib/components/projects/LebanonDisplaced/DetailPage.svelte';
+import ContentWrapper from '#lib/components/projects/LebanonDisplaced/ContentWrapper.svelte';
+import IntroView from '#lib/components/projects/LebanonDisplaced/IntroView.svelte';
+import IntroObject from '#lib/components/projects/LebanonDisplaced/IntroObject.svelte';
+import HorizontalScrollWrapper from '#lib/components/projects/LebanonDisplaced/HorizontalScrollWrapper.svelte';
+import StoryGrid from '#lib/components/projects/LebanonDisplaced/StoryGridWrapper.svelte';
+import StoryGridPanel from '#lib/components/projects/LebanonDisplaced/StoryGridPanel.svelte';
+import FadeIn from '#lib/components/projects/LebanonDisplaced/FadeIn.svelte';
+import MouseoverBox from '#lib/components/projects/LebanonDisplaced/MouseoverBox.svelte';
+import RichText from '#lib/components/projects/LebanonDisplaced/RichText.svelte';
+import MediaElement from '#lib/components/projects/LebanonDisplaced/MediaElement.svelte';
+import SoundCite from '#lib/components/projects/LebanonDisplaced/SoundCite.svelte';
+import InlineImage from '#lib/components/projects/LebanonDisplaced/InlineImage.svelte';
+import HorizontalSpacer from '#lib/components/projects/LebanonDisplaced/HorizontalSpacer.svelte';
+import HorizontalScroll from '#lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte';
+import TextAnnotation from '#lib/components/projects/LebanonDisplaced/TextAnnotation.svelte';
+import MailchimpForm from '#lib/components/projects/LebanonDisplaced/MCForm.svelte';
 
 // Import Access token and region from env variables
-import { PUBLIC_ACCESS_TOKEN, PUBLIC_REGION } from '$env/static/public';
+import { PUBLIC_ACCESS_TOKEN, PUBLIC_REGION } from '$app/env/public';
 
 let initialized = false; // Flag to check if Storyblok is initialized
 
@@ -154,49 +154,49 @@ export async function useStoryblok({ bridge = false } = {}) {
 			use: [apiPlugin],
 			bridge: false,
 			components: {
-				page: (await import('$lib/components/projects/LebanonDisplaced/Page.svelte')).default,
-				detailPage: (await import('$lib/components/projects/LebanonDisplaced/DetailPage.svelte'))
+				page: (await import('#lib/components/projects/LebanonDisplaced/Page.svelte')).default,
+				detailPage: (await import('#lib/components/projects/LebanonDisplaced/DetailPage.svelte'))
 					.default,
 				contentWrapper: (
-					await import('$lib/components/projects/LebanonDisplaced/ContentWrapper.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/ContentWrapper.svelte')
 				).default,
-				introView: (await import('$lib/components/projects/LebanonDisplaced/IntroView.svelte'))
+				introView: (await import('#lib/components/projects/LebanonDisplaced/IntroView.svelte'))
 					.default,
-				introObject: (await import('$lib/components/projects/LebanonDisplaced/IntroObject.svelte'))
+				introObject: (await import('#lib/components/projects/LebanonDisplaced/IntroObject.svelte'))
 					.default,
 				horizontalScrollWrapper: (
-					await import('$lib/components/projects/LebanonDisplaced/HorizontalScrollWrapper.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/HorizontalScrollWrapper.svelte')
 				).default,
 				storyGrid: (
-					await import('$lib/components/projects/LebanonDisplaced/StoryGridWrapper.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/StoryGridWrapper.svelte')
 				).default,
 				storyGridPanel: (
-					await import('$lib/components/projects/LebanonDisplaced/StoryGridPanel.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/StoryGridPanel.svelte')
 				).default,
-				fadeInWrapper: (await import('$lib/components/projects/LebanonDisplaced/FadeIn.svelte'))
+				fadeInWrapper: (await import('#lib/components/projects/LebanonDisplaced/FadeIn.svelte'))
 					.default,
 				mouseoverBox: (
-					await import('$lib/components/projects/LebanonDisplaced/MouseoverBox.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/MouseoverBox.svelte')
 				).default,
-				richText: (await import('$lib/components/projects/LebanonDisplaced/RichText.svelte'))
+				richText: (await import('#lib/components/projects/LebanonDisplaced/RichText.svelte'))
 					.default,
 				mediaElement: (
-					await import('$lib/components/projects/LebanonDisplaced/MediaElement.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/MediaElement.svelte')
 				).default,
-				soundCite: (await import('$lib/components/projects/LebanonDisplaced/SoundCite.svelte'))
+				soundCite: (await import('#lib/components/projects/LebanonDisplaced/SoundCite.svelte'))
 					.default,
-				inlineImage: (await import('$lib/components/projects/LebanonDisplaced/InlineImage.svelte'))
+				inlineImage: (await import('#lib/components/projects/LebanonDisplaced/InlineImage.svelte'))
 					.default,
 				horizontalSpacer: (
-					await import('$lib/components/projects/LebanonDisplaced/HorizontalSpacer.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/HorizontalSpacer.svelte')
 				).default,
 				horizontalScroll: (
-					await import('$lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte')
 				).default,
 				textAnnotation: (
-					await import('$lib/components/projects/LebanonDisplaced/TextAnnotation.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/TextAnnotation.svelte')
 				).default,
-				mailchimpForm: (await import('$lib/components/projects/LebanonDisplaced/MCForm.svelte'))
+				mailchimpForm: (await import('#lib/components/projects/LebanonDisplaced/MCForm.svelte'))
 					.default
 			},
 			apiOptions: {
@@ -215,49 +215,49 @@ export async function useStoryblok({ bridge = false } = {}) {
 			use: [apiPlugin],
 			bridge: isEditor, // ✅ Only enable in visual editor context
 			components: {
-				page: (await import('$lib/components/projects/LebanonDisplaced/Page.svelte')).default,
-				detailPage: (await import('$lib/components/projects/LebanonDisplaced/DetailPage.svelte'))
+				page: (await import('#lib/components/projects/LebanonDisplaced/Page.svelte')).default,
+				detailPage: (await import('#lib/components/projects/LebanonDisplaced/DetailPage.svelte'))
 					.default,
 				contentWrapper: (
-					await import('$lib/components/projects/LebanonDisplaced/ContentWrapper.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/ContentWrapper.svelte')
 				).default,
-				introView: (await import('$lib/components/projects/LebanonDisplaced/IntroView.svelte'))
+				introView: (await import('#lib/components/projects/LebanonDisplaced/IntroView.svelte'))
 					.default,
-				introObject: (await import('$lib/components/projects/LebanonDisplaced/IntroObject.svelte'))
+				introObject: (await import('#lib/components/projects/LebanonDisplaced/IntroObject.svelte'))
 					.default,
 				horizontalScrollWrapper: (
-					await import('$lib/components/projects/LebanonDisplaced/HorizontalScrollWrapper.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/HorizontalScrollWrapper.svelte')
 				).default,
 				storyGrid: (
-					await import('$lib/components/projects/LebanonDisplaced/StoryGridWrapper.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/StoryGridWrapper.svelte')
 				).default,
 				storyGridPanel: (
-					await import('$lib/components/projects/LebanonDisplaced/StoryGridPanel.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/StoryGridPanel.svelte')
 				).default,
-				fadeInWrapper: (await import('$lib/components/projects/LebanonDisplaced/FadeIn.svelte'))
+				fadeInWrapper: (await import('#lib/components/projects/LebanonDisplaced/FadeIn.svelte'))
 					.default,
 				mouseoverBox: (
-					await import('$lib/components/projects/LebanonDisplaced/MouseoverBox.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/MouseoverBox.svelte')
 				).default,
-				richText: (await import('$lib/components/projects/LebanonDisplaced/RichText.svelte'))
+				richText: (await import('#lib/components/projects/LebanonDisplaced/RichText.svelte'))
 					.default,
 				mediaElement: (
-					await import('$lib/components/projects/LebanonDisplaced/MediaElement.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/MediaElement.svelte')
 				).default,
-				soundCite: (await import('$lib/components/projects/LebanonDisplaced/SoundCite.svelte'))
+				soundCite: (await import('#lib/components/projects/LebanonDisplaced/SoundCite.svelte'))
 					.default,
-				inlineImage: (await import('$lib/components/projects/LebanonDisplaced/InlineImage.svelte'))
+				inlineImage: (await import('#lib/components/projects/LebanonDisplaced/InlineImage.svelte'))
 					.default,
 				horizontalSpacer: (
-					await import('$lib/components/projects/LebanonDisplaced/HorizontalSpacer.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/HorizontalSpacer.svelte')
 				).default,
 				horizontalScroll: (
-					await import('$lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/HorizontalScroll.svelte')
 				).default,
 				textAnnotation: (
-					await import('$lib/components/projects/LebanonDisplaced/TextAnnotation.svelte')
+					await import('#lib/components/projects/LebanonDisplaced/TextAnnotation.svelte')
 				).default,
-				mailchimpForm: (await import('$lib/components/projects/LebanonDisplaced/MCForm.svelte'))
+				mailchimpForm: (await import('#lib/components/projects/LebanonDisplaced/MCForm.svelte'))
 					.default
 			},
 			apiOptions: {

@@ -2,7 +2,7 @@
 // less saturated at build time to suit the page), imported through Vite so they get hashed,
 // long-cached URLs. `placeholder` is a 24px WebP shown blurred until the full image arrives.
 
-const files = import.meta.glob<string>('$lib/assets/climate/backdrops/*.{avif,webp}', {
+const files = import.meta.glob<string>('/src/lib/assets/climate/backdrops/*.{avif,webp}', {
 	eager: true,
 	query: '?url',
 	import: 'default'

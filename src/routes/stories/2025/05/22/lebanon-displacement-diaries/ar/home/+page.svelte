@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { reinitStoryblok } from '$lib/utils/storyblok';
+	import { reinitStoryblok } from '#lib/utils/storyblok.ts';
 
 	import { StoryblokComponent, useStoryblokBridge } from '@storyblok/svelte';
 	import type { PageData } from './$types';
 
-	// import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$env/static/public';
-	import SEO from '$lib/components/projects/LebanonDisplaced/SEO.svelte';
+	// import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$app/env/public';
+	import SEO from '#lib/components/projects/LebanonDisplaced/SEO.svelte';
 
 	const { data }: { data: PageData } = $props();
 

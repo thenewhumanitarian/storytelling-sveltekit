@@ -1,12 +1,12 @@
 <script lang="ts">
-	import EventSEO from '$lib/components/events/EventSEO.svelte';
-	import EventNav from '$lib/components/events/EventNav.svelte';
-	import EventHero3D from '$lib/components/events/EventHero3D.svelte';
-	import EventChapter from '$lib/components/events/scrolly/EventChapter.svelte';
-	import FilmSpotlight from '$lib/components/events/FilmSpotlight.svelte';
-	import EventDetails from '$lib/components/events/EventDetails.svelte';
-	import TNHFooter from '$lib/components/TNHFooter.svelte';
-	import { reveal } from '$lib/attachments/reveal';
+	import EventSEO from '#lib/components/events/EventSEO.svelte';
+	import EventNav from '#lib/components/events/EventNav.svelte';
+	import EventHero3D from '#lib/components/events/EventHero3D.svelte';
+	import EventChapter from '#lib/components/events/scrolly/EventChapter.svelte';
+	import FilmSpotlight from '#lib/components/events/FilmSpotlight.svelte';
+	import EventDetails from '#lib/components/events/EventDetails.svelte';
+	import TNHFooter from '#lib/components/TNHFooter.svelte';
+	import { reveal } from '#lib/attachments/reveal.ts';
 
 	let { data } = $props();
 

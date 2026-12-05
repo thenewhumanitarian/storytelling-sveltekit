@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import scriptSource from '$lib/components/haiti-map/embed-script.js?raw';
+import scriptSource from '#lib/components/haiti-map/embed-script.js?raw';
 
 // Keep Node.js runtime consistent with project settings
 export const config = { runtime: 'nodejs22.x' };

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { createInlineCheckoutWidget } from '$lib/utils/eventbrite-widget';
+	import { createInlineCheckoutWidget } from '#lib/utils/eventbrite-widget.ts';
 
 	interface Props {
 		eventId: string;

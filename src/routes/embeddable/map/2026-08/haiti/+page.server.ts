@@ -1,8 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { env } from '$env/dynamic/public';
-import { loadHaitiData } from '$lib/server/haiti-data';
+import { PUBLIC_MAPBOX_TOKEN } from '$app/env/public';
+import { loadHaitiData } from '#lib/server/haiti-data.ts';
 
 export const load: PageServerLoad = async () => ({
 	...(await loadHaitiData()),
-	mapboxToken: env.PUBLIC_MAPBOX_TOKEN ?? ''
+	mapboxToken: PUBLIC_MAPBOX_TOKEN ?? ''
 });

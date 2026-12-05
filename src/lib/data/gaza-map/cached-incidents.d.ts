@@ -1,4 +1,4 @@
-declare module '$lib/data/gaza-map/cached-incidents.json' {
+declare module '#lib/data/gaza-map/cached-incidents.json' {
 	import type { IncidentData } from '../../components/gaza-map/types';
 
 	interface CachedData {

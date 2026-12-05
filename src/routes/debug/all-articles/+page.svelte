@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { groupUrlEntries, type UrlEntry } from '$lib/utils/urlManifest';
+	import { groupUrlEntries, type UrlEntry } from '#lib/utils/urlManifest.ts';
 
 	let { data } = $props();
 

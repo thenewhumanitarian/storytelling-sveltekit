@@ -24,7 +24,7 @@ Then open: `https://localhost:5173`
 
 ## Tech Stack
 
-- **Framework**: SvelteKit 2.x with Svelte 5
+- **Framework**: SvelteKit 3.x with Svelte 5
 - **Styling**: Tailwind CSS 4 (CSS-first via `@tailwindcss/vite`)
 - **Animations**: GSAP 3.15 with ScrollTrigger
 - **CMS**: Storyblok (headless CMS, pinned to v4 — v5/v6 migration is a separate task)

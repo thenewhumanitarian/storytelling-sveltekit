@@ -1,4 +1,4 @@
-import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$env/static/public';
+import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$app/env/public';
 
 const visualEditor = PUBLIC_ENABLE_VISUAL_EDITOR === 'true';
 
@@ -6,7 +6,7 @@ export const prerender = !visualEditor;
 export const ssr = !visualEditor;
 
 import type { PageLoad } from './$types';
-import { loadStaticPage } from '$lib/utils/storyblok';
+import { loadStaticPage } from '#lib/utils/storyblok.ts';
 
 export const load: PageLoad = async () => {
 	try {

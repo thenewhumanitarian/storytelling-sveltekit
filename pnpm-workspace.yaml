@@ -7,6 +7,7 @@ allowBuilds:
   svelte-preprocess: true
 
 overrides:
+  '@tailwindcss/typography>postcss-selector-parser@6.0.10': 6.1.6
   tar@<7.5.11: '>=7.5.11'
   seroval@<1.4.1: '>=1.4.1'
   picomatch@<4.0.4: '>=4.0.4'

@@ -1,4 +1,4 @@
-import { expandUrlManifest, PROD_BASE } from '$lib/utils/urlManifest';
+import { expandUrlManifest, PROD_BASE } from '#lib/utils/urlManifest.ts';
 
 export const load = ({ url }) => {
 	const localBase = `${url.protocol}//${url.host}`;

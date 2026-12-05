@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import { deserialize, enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { Dialog } from 'bits-ui';
-	import type { SubmitFunction } from '@sveltejs/kit';
+	import type { SubmitFunction } from '$app/forms';
 	import { onMount, untrack } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import PeerLayer, { type Ripple } from '../PeerLayer.svelte';
@@ -11,7 +11,7 @@
 	import SharePopover from '../SharePopover.svelte';
 	import { anchorAt, locateAnchor, type CursorAnchor } from '../cursorAnchor';
 	import { page } from '$app/state';
-	import { publicPath } from '$lib/climate-site';
+	import { publicPath } from '#lib/climate-site.ts';
 	import ClimateSeo from '../ClimateSeo.svelte';
 	import ClimateAnalytics from '../ClimateAnalytics.svelte';
 	import ClimateFonts from '../ClimateFonts.svelte';

@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import scriptSource from '$lib/components/haiti-map/spotlight-embed.js?raw';
-import { SHOW_HAITI_TOTALS } from '$lib/components/haiti-map/presentation';
+import scriptSource from '#lib/components/haiti-map/spotlight-embed.js?raw';
+import { SHOW_HAITI_TOTALS } from '#lib/components/haiti-map/presentation.ts';
 
 export const GET: RequestHandler = () =>
 	new Response(

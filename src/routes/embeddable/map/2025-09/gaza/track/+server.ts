@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
-import { env as privateEnv } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
+import { GA4_API_SECRET, GA4_ENDPOINT, GA_ENDPOINT } from '$app/env/private';
+import { PUBLIC_GA4_ID } from '$app/env/public';
 
 export const config = {
 	runtime: 'nodejs22.x',
@@ -20,11 +20,10 @@ export const POST: RequestHandler = async ({ request, url }) => {
 
 	// Fire-and-forget GA4 tracking if configured
 	try {
-		const measurementId = publicEnv.PUBLIC_GA4_ID || privateEnv.PUBLIC_GA4_ID;
-		const apiSecret = privateEnv.GA4_API_SECRET;
+		const measurementId = PUBLIC_GA4_ID;
+		const apiSecret = GA4_API_SECRET;
 		if (measurementId && apiSecret) {
-			const base =
-				privateEnv.GA_ENDPOINT || privateEnv.GA4_ENDPOINT || 'https://www.google-analytics.com';
+			const base = GA_ENDPOINT || GA4_ENDPOINT || 'https://www.google-analytics.com';
 			const endpoint = `${base}/mp/collect?measurement_id=${measurementId}&api_secret=${apiSecret}`;
 			const clientId =
 				globalThis.crypto && 'randomUUID' in globalThis.crypto

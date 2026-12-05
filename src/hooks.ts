@@ -1,5 +1,5 @@
-import type { Reroute } from '@sveltejs/kit';
-import { isClimateHost, routePath } from '$lib/climate-site';
+import type { Reroute } from '@sveltejs/kit/hooks';
+import { isClimateHost, routePath } from '#lib/climate-site.ts';
 
 /**
  * climate.thenewhumanitarian.org serves the /climate pages at clean addresses ("/", "/wall",

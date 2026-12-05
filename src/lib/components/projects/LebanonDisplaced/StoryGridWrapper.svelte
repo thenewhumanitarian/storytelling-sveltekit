@@ -4,7 +4,7 @@
 	const { blok } = $props();
 
 	/* Own components */
-	import FadeIn from '$lib/components/animations/FadeIn.svelte';
+	import FadeIn from '#lib/components/animations/FadeIn.svelte';
 
 	// Default row height
 	const rowHeight = blok.rowHeight ? blok.rowHeight + 'px' : 'auto';

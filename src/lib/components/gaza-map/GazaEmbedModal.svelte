@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { PUBLIC_BASE_URL } from '$env/static/public';
-	let { onClose } = $props<{ onClose: () => void }>();
+	import { PUBLIC_BASE_URL } from '$app/env/public';
+	let { onClose }: { onClose: () => void } = $props();
 	let copied = $state(false);
 	// Build base URL from env and ensure no trailing slash
 	const BASE = (PUBLIC_BASE_URL || '').replace(/\/$/, '');

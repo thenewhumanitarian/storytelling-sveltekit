@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { StoryblokComponent, storyblokEditable } from '@storyblok/svelte';
-	import FadeIn from '$lib/components/animations/FadeIn.svelte';
+	import FadeIn from '#lib/components/animations/FadeIn.svelte';
 	import { onMount } from 'svelte';
-	import { PUBLIC_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BASE_URL } from '$app/env/public';
 
 	interface Props {
 		blok: any; // Todo: Define type here

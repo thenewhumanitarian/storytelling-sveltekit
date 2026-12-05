@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { climateDataService, climateReactor, commentsOpen } from '$lib/server/climate';
+import { climateDataService, climateReactor, commentsOpen } from '#lib/server/climate.ts';
 import type { RequestHandler } from './$types';
 
 const headers = { 'cache-control': 'no-store' };

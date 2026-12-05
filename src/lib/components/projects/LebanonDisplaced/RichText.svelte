@@ -3,11 +3,11 @@
 	import { onMount } from 'svelte'; // ✅ correct import
 	import { richTextResolver, MarkTypes } from '@storyblok/richtext';
 
-	import { PUBLIC_BASE_URL } from '$env/static/public';
+	import { PUBLIC_BASE_URL } from '$app/env/public';
 
-	import InlineImage from '$lib/components/projects/LebanonDisplaced/InlineImage.svelte';
-	import PullQuote from '$lib/components/projects/LebanonDisplaced/PullQuote.svelte';
-	import LineBreak from '$lib/components/projects/LebanonDisplaced/LineBreak.svelte';
+	import InlineImage from '#lib/components/projects/LebanonDisplaced/InlineImage.svelte';
+	import PullQuote from '#lib/components/projects/LebanonDisplaced/PullQuote.svelte';
+	import LineBreak from '#lib/components/projects/LebanonDisplaced/LineBreak.svelte';
 	import { mount } from 'svelte';
 
 	const { blok, className } = $props();

@@ -11,16 +11,16 @@
 	 * A redirect from that stub URL should point to the live interactive piece at:
 	 * https://interactive.thenewhumanitarian.org/stories/2026/03/24/india-assam-evictions-forced-displacement
 	 */
-	import { PUBLIC_BASE_URL } from '$env/static/public';
-	import ScrollySection from '$lib/components/cleared/scrolly/ScrollySection.svelte';
-	import VideoHeroVisualization from '$lib/components/cleared/VideoHeroVisualization.svelte';
-	import StadiumWipeVisualization from '$lib/components/cleared/StadiumWipeVisualization.svelte';
-	import NoticeMosaic from '$lib/components/cleared/scrolly/NoticeMosaic.svelte';
-	import EditorialGallery from '$lib/components/cleared/EditorialGallery.svelte';
-	import XNotificationStack from '$lib/components/cleared/XNotificationStack.svelte';
-	import ExpandableInfobox from '$lib/components/cleared/ExpandableInfobox.svelte';
-	import Lightbox from '$lib/components/projects/LebanonDisplaced/Lightbox.svelte';
-	import TNHFooter from '$lib/components/TNHFooter.svelte';
+	import { PUBLIC_BASE_URL } from '$app/env/public';
+	import ScrollySection from '#lib/components/cleared/scrolly/ScrollySection.svelte';
+	import VideoHeroVisualization from '#lib/components/cleared/VideoHeroVisualization.svelte';
+	import StadiumWipeVisualization from '#lib/components/cleared/StadiumWipeVisualization.svelte';
+	import NoticeMosaic from '#lib/components/cleared/scrolly/NoticeMosaic.svelte';
+	import EditorialGallery from '#lib/components/cleared/EditorialGallery.svelte';
+	import XNotificationStack from '#lib/components/cleared/XNotificationStack.svelte';
+	import ExpandableInfobox from '#lib/components/cleared/ExpandableInfobox.svelte';
+	import Lightbox from '#lib/components/projects/LebanonDisplaced/Lightbox.svelte';
+	import TNHFooter from '#lib/components/TNHFooter.svelte';
 	import { inview } from 'svelte-inview';
 
 	const BASE_URL = (PUBLIC_BASE_URL || 'https://interactive.thenewhumanitarian.org').replace(
@@ -51,7 +51,7 @@
 
 	$effect(() => {
 		if (loadEviction && !EvictionScrolly) {
-			import('$lib/components/cleared/evictions/EvictionScrolly.svelte').then((m) => {
+			import('#lib/components/cleared/evictions/EvictionScrolly.svelte').then((m) => {
 				EvictionScrolly = m.default;
 			});
 		}
@@ -59,7 +59,7 @@
 
 	$effect(() => {
 		if (loadMap && !MapScrolly) {
-			import('$lib/components/cleared/MapScrolly.svelte').then((m) => {
+			import('#lib/components/cleared/MapScrolly.svelte').then((m) => {
 				MapScrolly = m.default;
 			});
 		}
@@ -67,7 +67,7 @@
 
 	$effect(() => {
 		if (loadSatellite && !SatelliteComparison) {
-			import('$lib/components/cleared/SatelliteComparison.svelte').then((m) => {
+			import('#lib/components/cleared/SatelliteComparison.svelte').then((m) => {
 				SatelliteComparison = m.default;
 			});
 		}
@@ -75,7 +75,7 @@
 
 	$effect(() => {
 		if (loadDemolition && !DemolitionGallery) {
-			import('$lib/components/cleared/DemolitionGallery.svelte').then((m) => {
+			import('#lib/components/cleared/DemolitionGallery.svelte').then((m) => {
 				DemolitionGallery = m.default;
 			});
 		}
@@ -83,14 +83,14 @@
 
 	$effect(() => {
 		if (loadHeadlines && !HeadlineStack) {
-			import('$lib/components/cleared/scrolly/HeadlineStack.svelte').then((m) => {
+			import('#lib/components/cleared/scrolly/HeadlineStack.svelte').then((m) => {
 				HeadlineStack = m.default;
 			});
 		}
 	});
 
 	// Infobox data
-	import infoboxData from '$lib/data/cleared/infoboxes-cleared.json';
+	import infoboxData from '#lib/data/cleared/infoboxes-cleared.json';
 
 	// === SECTION STEP DATA ===
 

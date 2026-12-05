@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
-	import SyriaMap from '$lib/components/projects/SyriaMap/Map.svelte';
-	import { MAP_DATA } from '$lib/components/projects/SyriaMap/data.js';
+	import SyriaMap from '#lib/components/projects/SyriaMap/Map.svelte';
+	import { MAP_DATA } from '#lib/components/projects/SyriaMap/data.js';
 
 	let { data } = $props();
 	const { mapboxToken } = data;
@@ -20,7 +20,7 @@
 		}
 	}
 
-	let markerId: number = parseInt($page.params.markerId);
+	let markerId: number = parseInt(page.params.markerId);
 	// console.log(markerId);
 
 	if (!markerId || markerId < 0) {

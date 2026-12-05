@@ -39,7 +39,7 @@ This SvelteKit application serves as TNH's platform for:
 
 | Category        | Technology                                                                    | Version                                 |
 | --------------- | ----------------------------------------------------------------------------- | --------------------------------------- |
-| Framework       | [SvelteKit](https://kit.svelte.dev/)                                          | 2.x                                     |
+| Framework       | [SvelteKit](https://kit.svelte.dev/)                                          | 3.x                                     |
 | UI              | [Svelte](https://svelte.dev/)                                                 | 5.x                                     |
 | Bundler         | [Vite](https://vite.dev/)                                                     | 8.x                                     |
 | Styling         | [Tailwind CSS](https://tailwindcss.com/)                                      | 4.x (CSS-first via `@tailwindcss/vite`) |
@@ -47,7 +47,7 @@ This SvelteKit application serves as TNH's platform for:
 | Charts/Data     | [D3.js](https://d3js.org/)                                                    | 3.x / 4.x                               |
 | Animations      | [GSAP](https://greensock.com/gsap/)                                           | 3.15                                    |
 | CMS             | [Storyblok](https://www.storyblok.com/) (`@storyblok/svelte`)                 | 4.x                                     |
-| Component docs  | [Storybook](https://storybook.js.org/)                                        | 10.x                                    |
+| Component docs  | [Storybook](https://storybook.js.org/)                                        | 11.x                                    |
 | Linting         | ESLint + Prettier                                                             | 10.x / 3.x                              |
 | Hosting         | [Vercel](https://vercel.com/) (`@sveltejs/adapter-vercel`)                    | Node 24.x                               |
 | Runtime         | Node.js LTS                                                                   | **24.x** (see `.nvmrc`)                 |

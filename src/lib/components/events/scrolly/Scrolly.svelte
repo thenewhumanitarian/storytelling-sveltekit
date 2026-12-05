@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { scrolly } from '$lib/attachments/scrolly';
-	import { cn } from '$lib/utils/cn';
+	import { scrolly } from '#lib/attachments/scrolly.ts';
+	import { cn } from '#lib/utils/cn.ts';
 
 	interface Props {
 		viz: Snippet<[{ progress: number; activeStep: number; stepProgress: number }]>;

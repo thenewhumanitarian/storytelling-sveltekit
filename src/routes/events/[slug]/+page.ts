@@ -1,4 +1,4 @@
-import { getEventSlugs } from '$lib/events/registry';
+import { getEventSlugs } from '#lib/events/registry.ts';
 
 export const prerender = true;
 

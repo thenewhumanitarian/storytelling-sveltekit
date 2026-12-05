@@ -1,7 +1,19 @@
 import { createOpenRouter } from '@openrouter/ai-sdk-provider';
 import { generateText } from 'ai';
 import { z } from 'zod';
-import { env } from '$env/dynamic/private';
+import {
+	AMAZEE_AI_API_KEY,
+	AMAZEE_AI_BASE_URL,
+	AMAZEE_AI_MODEL,
+	CLIMATE_AI_PROVIDERS,
+	CLIMATE_AUTO_PUBLISH,
+	CLIMATE_MINIMAX_MODEL,
+	CLIMATE_MODERATION_MODELS,
+	MINIMAX_API_KEY,
+	MINIMAX_BASE_URL,
+	OPENROUTER_API_KEY,
+	THAURA_API_KEY
+} from '$app/env/private';
 
 /**
  * AI help for the public climate wall: screening, condensing long posts into short terms,
@@ -150,9 +162,7 @@ export function normalisedTerm(text: string) {
 }
 
 export function aiConfigured() {
-	return Boolean(
-		env.THAURA_API_KEY || env.AMAZEE_AI_API_KEY || env.MINIMAX_API_KEY || env.OPENROUTER_API_KEY
-	);
+	return Boolean(THAURA_API_KEY || AMAZEE_AI_API_KEY || MINIMAX_API_KEY || OPENROUTER_API_KEY);
 }
 
 /** JSON schema mirroring `schema`, for providers with strict structured output (Thaura). */
@@ -171,7 +181,7 @@ const jsonSchema = {
 };
 
 async function completeWithThaura(system: string, user: string) {
-	const apiKey = env.THAURA_API_KEY;
+	const apiKey = THAURA_API_KEY;
 	if (!apiKey) return null;
 	const response = await fetch('https://backend.thaura.ai/v1/chat/completions', {
 		method: 'POST',
@@ -205,7 +215,7 @@ const providers = {
 };
 
 function providerOrder() {
-	return (env.CLIMATE_AI_PROVIDERS || 'thaura')
+	return (CLIMATE_AI_PROVIDERS || 'thaura')
 		.split(',')
 		.map((name) => name.trim().toLowerCase())
 		.flatMap((name) => (name in providers ? [providers[name as keyof typeof providers]] : []));
@@ -224,7 +234,7 @@ export async function autoPublishEnabled(service?: {
 	} catch {
 		// Fall back to the environment.
 	}
-	return env.CLIMATE_AUTO_PUBLISH !== 'false';
+	return CLIMATE_AUTO_PUBLISH !== 'false';
 }
 
 async function chatCompletion(
@@ -249,11 +259,11 @@ async function chatCompletion(
  * OpenAI chat-completions format. Use a dedicated key for this app rather than Drupal's.
  */
 async function completeWithAmazee(system: string, user: string) {
-	const apiKey = env.AMAZEE_AI_API_KEY;
+	const apiKey = AMAZEE_AI_API_KEY;
 	if (!apiKey) return null;
-	const model = env.AMAZEE_AI_MODEL || 'claude-haiku-5-5';
+	const model = AMAZEE_AI_MODEL || 'claude-haiku-5-5';
 	const text = await chatCompletion(
-		env.AMAZEE_AI_BASE_URL || 'https://llm.ch103.amazee.ai',
+		AMAZEE_AI_BASE_URL || 'https://llm.ch103.amazee.ai',
 		apiKey,
 		{
 			model,
@@ -270,11 +280,11 @@ async function completeWithAmazee(system: string, user: string) {
 }
 
 async function completeWithMiniMax(system: string, user: string) {
-	const apiKey = env.MINIMAX_API_KEY;
+	const apiKey = MINIMAX_API_KEY;
 	if (!apiKey) return null;
-	const model = env.CLIMATE_MINIMAX_MODEL || 'MiniMax-M3';
+	const model = CLIMATE_MINIMAX_MODEL || 'MiniMax-M3';
 	const response = await fetch(
-		`${env.MINIMAX_BASE_URL || 'https://api.minimax.io/v1'}/chat/completions`,
+		`${MINIMAX_BASE_URL || 'https://api.minimax.io/v1'}/chat/completions`,
 		{
 			method: 'POST',
 			headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
@@ -300,12 +310,10 @@ async function completeWithMiniMax(system: string, user: string) {
 }
 
 async function completeWithOpenRouter(system: string, user: string) {
-	const apiKey = env.OPENROUTER_API_KEY;
+	const apiKey = OPENROUTER_API_KEY;
 	if (!apiKey) return null;
 	const openrouter = createOpenRouter({ apiKey, headers: { 'X-Title': 'TNH Climate wall' } });
-	const models = (
-		env.CLIMATE_MODERATION_MODELS || 'minimax/minimax-m3,openai/gpt-oss-safeguard-20b'
-	)
+	const models = (CLIMATE_MODERATION_MODELS || 'minimax/minimax-m3,openai/gpt-oss-safeguard-20b')
 		.split(',')
 		.map((model) => model.trim())
 		.filter(Boolean);

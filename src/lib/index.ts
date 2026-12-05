@@ -2,7 +2,7 @@
  * TNH Storytelling SvelteKit - Library Exports
  *
  * This file provides barrel exports for commonly used modules.
- * Import via the `$lib` alias: import { ... } from '$lib';
+ * Import via the `#lib` alias: import { ... } from '#lib';
  */
 
 // Stores

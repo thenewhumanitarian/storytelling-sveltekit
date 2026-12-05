@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import vercel from '@sveltejs/adapter-vercel';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
@@ -43,7 +45,11 @@ export default defineConfig({
 				}
 			}
 		: {},
-	plugins: [serveLegacyStaticHtml(), tailwindcss(), sveltekit()],
+	plugins: [
+		serveLegacyStaticHtml(),
+		tailwindcss(),
+		sveltekit({ adapter: vercel(), preprocess: vitePreprocess() })
+	],
 	ssr: {
 		noExternal: ['@storyblok/svelte', 'bits-ui'],
 		// Exclude Node.js built-in modules from client bundling
@@ -55,7 +61,7 @@ export default defineConfig({
 		exclude: ['fs', 'path', '@storyblok/svelte', '@lucide/svelte', 'bits-ui']
 	},
 	build: {
-		rollupOptions: {
+		rolldownOptions: {
 			external: (id) => {
 				// Exclude Node.js built-in modules from bundling
 				return id === 'fs' || id === 'path' || id.startsWith('node:');

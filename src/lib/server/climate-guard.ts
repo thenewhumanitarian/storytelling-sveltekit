@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { env } from '$env/dynamic/private';
+import { CLIMATE_SUPABASE_SECRET_KEY } from '$app/env/private';
 
 /**
  * Cheap bot defences for the shout bar, layered before any AI call or database write:
@@ -22,7 +22,7 @@ const fallbackSecret = randomBytes(32);
 const aiCalls = new Map<string, number[]>();
 
 function secret() {
-	return env.CLIMATE_SUPABASE_SECRET_KEY || fallbackSecret;
+	return CLIMATE_SUPABASE_SECRET_KEY || fallbackSecret;
 }
 
 function signature(issued: number) {

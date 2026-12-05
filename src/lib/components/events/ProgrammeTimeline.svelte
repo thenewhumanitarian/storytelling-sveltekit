@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { EventProgrammeItem } from '$lib/events/types';
-	import { cn } from '$lib/utils/cn';
+	import type { EventProgrammeItem } from '#lib/events/types.ts';
+	import { cn } from '#lib/utils/cn.ts';
 
 	type HashHref = `#${string}`;
 

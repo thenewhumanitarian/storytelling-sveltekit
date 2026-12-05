@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { EventChapter, EventSpeaker, EventProgrammeItem } from '$lib/events/types';
-	import Scrolly from '$lib/components/events/scrolly/Scrolly.svelte';
-	import Step from '$lib/components/events/scrolly/Step.svelte';
-	import SpeakerPortrait from '$lib/components/events/SpeakerPortrait.svelte';
-	import ProgrammeTimeline from '$lib/components/events/ProgrammeTimeline.svelte';
-	import { cn } from '$lib/utils/cn';
+	import type { EventChapter, EventSpeaker, EventProgrammeItem } from '#lib/events/types.ts';
+	import Scrolly from '#lib/components/events/scrolly/Scrolly.svelte';
+	import Step from '#lib/components/events/scrolly/Step.svelte';
+	import SpeakerPortrait from '#lib/components/events/SpeakerPortrait.svelte';
+	import ProgrammeTimeline from '#lib/components/events/ProgrammeTimeline.svelte';
+	import { cn } from '#lib/utils/cn.ts';
 
 	interface Props {
 		chapter: EventChapter;

@@ -1,4 +1,4 @@
-import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$env/static/public';
+import { PUBLIC_ENABLE_VISUAL_EDITOR } from '$app/env/public';
 
 const visualEditor = PUBLIC_ENABLE_VISUAL_EDITOR === 'true';
 
@@ -6,7 +6,7 @@ export const prerender = !visualEditor;
 export const ssr = !visualEditor;
 
 import type { PageLoad, EntryGenerator } from './$types';
-import { loadStory, fetchAllStorySlugs, loadAllStoriesExcept } from '$lib/utils/storyblok';
+import { loadStory, fetchAllStorySlugs, loadAllStoriesExcept } from '#lib/utils/storyblok.ts';
 
 export const entries: EntryGenerator = async () => {
 	const slugs = await fetchAllStorySlugs('en');

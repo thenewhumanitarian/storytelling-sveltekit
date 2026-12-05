@@ -5,8 +5,8 @@
 	import type { IncidentData } from './types';
 	import moment from 'moment';
 	import { onMount } from 'svelte';
-	import GazaEmbedModal from '$lib/components/gaza-map/GazaEmbedModal.svelte';
-	import Logo from '$lib/components/icons/Logo.svelte';
+	import GazaEmbedModal from '#lib/components/gaza-map/GazaEmbedModal.svelte';
+	import Logo from '#lib/components/icons/Logo.svelte';
 
 	// --- Component Properties ---
 	let {

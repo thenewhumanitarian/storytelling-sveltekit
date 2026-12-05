@@ -1,5 +1,5 @@
 import { error, json } from '@sveltejs/kit';
-import { VERCEL_TOKEN } from '$env/static/private';
+import { VERCEL_TOKEN } from '$app/env/private';
 
 export async function GET({ params }) {
 	const { id } = params;

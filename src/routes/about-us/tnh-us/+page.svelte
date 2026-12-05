@@ -1,6 +1,6 @@
 <script lang="ts">
-	import TNHFooter from '$lib/components/TNHFooter.svelte';
-	import TNHHeader from '$lib/components/TNHHeader.svelte';
+	import TNHFooter from '#lib/components/TNHFooter.svelte';
+	import TNHHeader from '#lib/components/TNHHeader.svelte';
 
 	const donateHref =
 		'https://www.zeffy.com/en-US/donation-form/the-new-humanitarian-us-support-journalism-that-refuses-to-look-away';

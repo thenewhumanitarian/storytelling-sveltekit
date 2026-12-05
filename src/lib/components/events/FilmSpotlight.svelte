@@ -6,7 +6,7 @@
 	import 'swiper/css/free-mode';
 	import 'swiper/css/navigation';
 	import 'swiper/css/thumbs';
-	import type { EventFilm } from '$lib/events/types';
+	import type { EventFilm } from '#lib/events/types.ts';
 
 	interface Props {
 		film: EventFilm;

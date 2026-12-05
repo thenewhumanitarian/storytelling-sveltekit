@@ -13,16 +13,16 @@
 		goToNextCard = null,
 		hasPrev = false,
 		hasNext = false
-	} = $props<{
+	}: {
 		incident: IncidentData;
-		selectedMarkerId: number;
+		selectedMarkerId: number | null;
 		incidentsData: IncidentData[];
 		isLast?: boolean;
 		goToPrevCard?: (() => void) | null;
 		goToNextCard?: (() => void) | null;
 		hasPrev?: boolean;
 		hasNext?: boolean;
-	}>();
+	} = $props();
 
 	let showSources = $state(false);
 	let hasAutoOpened = $state(false);

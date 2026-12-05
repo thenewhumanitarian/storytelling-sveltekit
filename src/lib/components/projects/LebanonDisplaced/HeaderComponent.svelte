@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	import Logo from '$lib/components/icons/Logo.svelte';
-	import ShareIcons from '$lib/components/icons/ShareIcons.svelte';
-	import LanguageSwitch from '$lib/components/projects/LebanonDisplaced/LanguageSwitch.svelte';
+	import Logo from '#lib/components/icons/Logo.svelte';
+	import ShareIcons from '#lib/components/icons/ShareIcons.svelte';
+	import LanguageSwitch from '#lib/components/projects/LebanonDisplaced/LanguageSwitch.svelte';
 
 	let backLinkHref = '/stories/2025/05/22/lebanon-displacement-diaries/home';
 	let isOnHomePage = true;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getEventSummaries } from '$lib/events/registry';
-	import { absoluteAssetUrl } from '$lib/events/seo';
+	import { getEventSummaries } from '#lib/events/registry.ts';
+	import { absoluteAssetUrl } from '#lib/events/seo.ts';
 
 	const events = getEventSummaries();
 

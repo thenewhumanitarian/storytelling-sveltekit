@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { EventMeta, EventContent } from '$lib/events/types';
-	import RegisterCTA from '$lib/components/events/RegisterCTA.svelte';
+	import type { EventMeta, EventContent } from '#lib/events/types.ts';
+	import RegisterCTA from '#lib/components/events/RegisterCTA.svelte';
 
 	interface Props {
 		meta: EventMeta;

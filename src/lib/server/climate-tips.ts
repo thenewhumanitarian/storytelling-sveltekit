@@ -2,8 +2,8 @@
 // /climate/embed/forms/get-involved. Tips reuse the conversation wall's private-message path:
 // stored for TNH editors in /climate/admin, never published, never sent to AI.
 import { fail, type RequestEvent } from '@sveltejs/kit';
-import { climateDataService } from '$lib/server/climate';
-import { checkStamp, looksAutomated } from '$lib/server/climate-guard';
+import { climateDataService } from '#lib/server/climate.ts';
+import { checkStamp, looksAutomated } from '#lib/server/climate-guard.ts';
 
 const unavailable = 'This form is temporarily unavailable. Please try again later.';
 // Leaves room for the "From:" line under the 1000-character limit on private messages.

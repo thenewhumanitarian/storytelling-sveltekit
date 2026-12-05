@@ -17,7 +17,7 @@
 		goToNextCard = null,
 		hasPrev = false,
 		hasNext = false
-	} = $props<{
+	}: {
 		readmore?: Snippet;
 		incident: IncidentData;
 		selectedMarkerId: number | null;
@@ -27,7 +27,7 @@
 		goToNextCard?: (() => void) | null;
 		hasPrev?: boolean;
 		hasNext?: boolean;
-	}>();
+	} = $props();
 
 	const text = $derived(copy[lang === 'fr' ? 'fr' : 'en']);
 </script>
