@@ -1,14 +1,10 @@
-import { serialize } from 'cookie';
-export function GET() {
-	const cookie = serialize('session', '', {
-		path: '/',
-		maxAge: 0
-	});
+import { deploymentSession } from '#lib/server/deployment-auth.ts';
+import type { RequestHandler } from './$types';
+
+export const GET: RequestHandler = ({ cookies }) => {
+	deploymentSession.logout(cookies);
 	return new Response(null, {
 		status: 302,
-		headers: {
-			'Set-Cookie': cookie,
-			Location: '/login'
-		}
+		headers: { location: '/login', 'cache-control': 'private, no-store' }
 	});
-}
+};

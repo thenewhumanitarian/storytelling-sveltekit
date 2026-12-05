@@ -23,6 +23,7 @@ export const variables = defineEnvVars({
 	CLIMATE_MODERATION_MODELS: optional,
 	CLIMATE_SUPABASE_SECRET_KEY: optional,
 	CLIMATE_SUPABASE_URL: optional,
+	DEPLOY_SESSION_SECRET: optional,
 	EVENTBRITE_API_KEY: optional,
 	EVENTBRITE_API_TOKEN: optional,
 	GA4_API_SECRET: optional,

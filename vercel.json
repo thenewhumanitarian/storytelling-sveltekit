@@ -4,7 +4,7 @@
 			"ENABLE_EXPERIMENTAL_COREPACK": "1"
 		}
 	},
-	"installCommand": "corepack enable && corepack use pnpm@11.2.2 && corepack pnpm install",
+	"installCommand": "corepack enable && corepack pnpm install --frozen-lockfile",
 	"buildCommand": "corepack pnpm run build",
 	"rewrites": [
 		{

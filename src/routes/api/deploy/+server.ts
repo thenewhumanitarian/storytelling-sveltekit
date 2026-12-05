@@ -1,3 +1,5 @@
+import { deploymentSession } from '#lib/server/deployment-auth.ts';
+import type { RequestHandler } from './$types';
 import { error, json } from '@sveltejs/kit';
 import {
 	VERCEL_DEPLOY_HOOK,
@@ -6,10 +8,9 @@ import {
 	VERCEL_TEAM_ID
 } from '$app/env/private';
 
-export async function POST({ cookies }) {
-	if (cookies.get('session') !== 'authenticated') {
-		throw error(403, 'Unauthorized');
-	}
+export const POST: RequestHandler = async ({ cookies, url, setHeaders }) => {
+	setHeaders({ 'cache-control': 'private, no-store' });
+	if (!deploymentSession.valid(cookies, url.origin)) error(403, 'Unauthorized');
 
 	if (!VERCEL_DEPLOY_HOOK || !VERCEL_TOKEN || !VERCEL_PROJECT_ID || !VERCEL_TEAM_ID) {
 		console.error('Missing env variables');
@@ -56,4 +57,4 @@ export async function POST({ cookies }) {
 		deploymentId: latest.uid,
 		url: latest.url
 	});
-}
+};
