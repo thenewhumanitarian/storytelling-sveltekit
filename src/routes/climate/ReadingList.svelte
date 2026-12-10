@@ -6,22 +6,37 @@
 	never pushes them out of view. Search appears once the list is long enough to need it.
 -->
 <script lang="ts">
-	import { readingList } from './reading-list';
+	import ReadingLink from './ReadingLink.svelte';
+	import ReadingStatus from './ReadingStatus.svelte';
+	import { readingHistory } from './reading-history.svelte';
+	import { readingKinds, readingList, type ReadingKind } from './reading-list';
+
+	const history = readingHistory();
 
 	/** From this many entries on, a search box filters the list. */
 	const SEARCH_FROM = 5;
 	const searchable = readingList.length >= SEARCH_FROM;
 
 	let query = $state('');
+	let kind = $state<ReadingKind | 'all'>('all');
+	const counts = Object.fromEntries(
+		readingKinds.map(({ kind }) => [kind, readingList.filter((item) => item.kind === kind).length])
+	) as Record<ReadingKind, number>;
+	// Only the filters that have something in them.
+	const kinds = readingKinds.filter(({ kind }) => counts[kind] > 0);
 
 	// Case- and accent-insensitive; every word must match somewhere in the entry.
 	const fold = (text: string) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 	const haystacks = readingList.map((item) =>
-		fold([item.title, item.author, item.source, item.date].join(' '))
+		fold([item.title, item.author, item.source, item.format, item.date].join(' '))
 	);
 	const words = $derived(fold(query).split(/\s+/).filter(Boolean));
 	const shown = $derived(
-		readingList.filter((_, index) => words.every((word) => haystacks[index].includes(word)))
+		readingList.filter(
+			(item, index) =>
+				(kind === 'all' || item.kind === kind) &&
+				words.every((word) => haystacks[index].includes(word))
+		)
 	);
 </script>
 
@@ -29,8 +44,8 @@
 	<header>
 		<h2 id="reading-title">Reading list</h2>
 		<p class="intro">
-			Research and analysis on the climate cost of conflict, from our webinar speakers and others.
-			We’ll keep adding to it.
+			A selection of research, reports and analysis on how war and militarisation affect the climate
+			and the environment.
 		</p>
 		{#if searchable}
 			<div class="search">
@@ -46,8 +61,24 @@
 					bind:value={query}
 				/>
 			</div>
+			{#if kinds.length > 1}
+				<div class="filters" role="group" aria-label="Show">
+					<button type="button" aria-pressed={kind === 'all'} onclick={() => (kind = 'all')}>
+						All <span>{readingList.length}</span>
+					</button>
+					{#each kinds as option (option.kind)}
+						<button
+							type="button"
+							aria-pressed={kind === option.kind}
+							onclick={() => (kind = option.kind)}
+						>
+							{option.label} <span>{counts[option.kind]}</span>
+						</button>
+					{/each}
+				</div>
+			{/if}
 			<p class="count" role="status">
-				{words.length
+				{words.length || kind !== 'all'
 					? `${shown.length} of ${readingList.length} pieces`
 					: `${readingList.length} pieces`}
 			</p>
@@ -57,15 +88,17 @@
 	<ul>
 		{#each shown as item (item.url)}
 			<li>
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external articles -->
-				<a href={item.url} target="_blank" rel="noopener">
-					<span class="meta">{item.source} · {item.date}</span>
-					<span class="title">{item.title}</span>
-					<span class="author">{item.author}</span>
-				</a>
+				<ReadingStatus status={history.status(item.url)} />
+				<span class="title"
+					><ReadingLink url={item.url} title={item.title} record={history.record} /></span
+				>
+				<span class="author">{item.author} · <span class="source">{item.source}</span></span>
+				<ReadingLink url={item.url} title={item.title} record={history.record} button />
 			</li>
 		{:else}
-			<li class="none">Nothing matches “{query.trim()}”.</li>
+			<li class="none">
+				{query.trim() ? `Nothing matches “${query.trim()}”.` : 'Nothing here yet.'}
+			</li>
 		{/each}
 	</ul>
 </section>
@@ -137,6 +170,47 @@
 		outline-offset: -1px;
 		box-shadow: none;
 	}
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.75rem;
+	}
+	.filters button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		min-height: 36px;
+		padding: 0.3rem 0.8rem;
+		border: 1px solid #cdc7c0;
+		border-radius: 100vmax;
+		background: #fff;
+		color: var(--ink);
+		font: 700 0.85rem/1.2 var(--sans);
+		cursor: pointer;
+	}
+	.filters button span {
+		color: var(--muted);
+		font-weight: 400;
+	}
+	.filters button:hover {
+		border-color: var(--brand);
+	}
+	.filters button[aria-pressed='true'] {
+		border-color: var(--brand);
+		background: var(--brand);
+		color: #fff;
+	}
+	.filters button[aria-pressed='true'] span {
+		color: rgb(255 255 255 / 80%);
+	}
+	.filters button:focus {
+		outline: none;
+	}
+	.filters button:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: 2px;
+	}
 	.count {
 		margin: 0.6rem 0 0;
 		color: var(--muted);
@@ -157,37 +231,26 @@
 	li:first-child {
 		border-top: 1px solid var(--line);
 	}
-	a {
+	li {
 		display: grid;
 		gap: 0.2rem;
 		padding: 0.95rem 0;
 		color: inherit;
 		text-decoration: none;
 	}
-	a:focus-visible {
-		outline: 2px solid var(--brand);
-		outline-offset: -2px;
-	}
-	.meta {
-		color: var(--brand);
-		font-size: 0.78rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
+	/* No underline at rest, as on the main site; it appears on hover and keyboard focus. */
 	.title {
 		font: 700 1.2rem/1.25 var(--serif);
-		text-decoration: underline;
-		text-decoration-color: rgb(40 40 40 / 25%);
+		text-decoration: none;
 		text-underline-offset: 0.18em;
-		transition: text-decoration-color 150ms ease;
-	}
-	a:hover .title {
-		text-decoration-color: var(--brand);
+		text-decoration-thickness: 1px;
 	}
 	.author {
 		color: var(--muted);
 		font-size: 0.95rem;
+	}
+	.source {
+		font-style: italic;
 	}
 	.none {
 		padding: 1rem 0;

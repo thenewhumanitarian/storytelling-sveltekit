@@ -7,6 +7,7 @@
 	 */
 	import { onMount, untrack } from 'svelte';
 	import { Dialog } from 'bits-ui';
+	import { page } from '$app/state';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import SharePopover from './SharePopover.svelte';
 	import ClimateSeo from './ClimateSeo.svelte';
@@ -69,9 +70,11 @@
 		imageAlt:
 			'Smoke rises in southern Lebanon following an Israeli strike, as seen from Zawtar al-Gharbiyeh, southern Lebanon, 13 September 2026.'
 	};
-	// The reading list (button under the text, and its panel) is switched off for now (editors,
-	// 1 December). Set to true to bring it back; the entries are in reading-list.ts.
-	const readingListOn = false;
+	// The reading list (button under the text, and its panel) is still being reviewed (editors,
+	// December 2026). On this site it only shows at ?reading-list (climate.thenewhumanitarian.org/
+	// ?reading-list), so it can be checked on the live page without anyone else seeing it. To show
+	// it to everyone, set this to true. The entries are in reading-list.ts.
+	const readingListOn = $derived(page.url.searchParams.has('reading-list'));
 
 	// Slideshow: starts on the photo the server picked, fades to the next every 25 seconds, and
 	// only fetches a photo once the one before it has loaded.
