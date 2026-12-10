@@ -1199,7 +1199,7 @@
 					<p class="deck">War carries a climate cost that extends far beyond the battlefield.</p>
 					<div class="intro-links">
 						<a class="event-link" href={eventUrl} target="_blank" rel="noopener">
-							Register for the webinar
+							About the webinar
 							<svg viewBox="0 0 16 16" aria-hidden="true"
 								><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
 							>
@@ -1491,7 +1491,7 @@
 				</p>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				<ul class="project-links" aria-label="Project links">
-					<li><a href={eventUrl} target="_blank" rel="noopener">Register for the webinar</a></li>
+					<li><a href={eventUrl} target="_blank" rel="noopener">About the webinar</a></li>
 					<li>
 						<a href={launchArticleUrl} target="_blank" rel="noopener"
 							>The Climate Cost of Conflict: Introducing our new project</a

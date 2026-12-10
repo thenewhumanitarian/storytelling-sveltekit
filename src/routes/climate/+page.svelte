@@ -275,7 +275,7 @@
 							target="_blank"
 							rel="external noopener"
 						>
-							Register for the webinar
+							About the webinar
 							<svg viewBox="0 0 16 16" aria-hidden="true"
 								><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
 							>
@@ -298,7 +298,7 @@
 			</div>
 
 			<aside class="cards" aria-label="Webinar, letter and getting involved">
-				<!-- After the webinar: "Watch the webinar", "Recorded 4 December 2026", link to the recording. -->
+				<!-- The webinar has happened: both links go to its event page. If a recording is published, point them at it ("Watch the webinar"). -->
 				<div class="card">
 					<span class="kicker">Webinar · {webinar.date}, {webinar.time}</span>
 					<span class="card-title">{webinar.title}</span>
@@ -307,7 +307,7 @@
 						class="landing-button card-button"
 						href={webinar.url}
 						target="_blank"
-						rel="external noopener">Register now</a
+						rel="external noopener">View the event</a
 					>
 				</div>
 
