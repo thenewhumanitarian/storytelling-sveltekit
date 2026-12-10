@@ -632,6 +632,9 @@
 
 	/* Content: the text on the left, the cards beside it. */
 	.content {
+		/* The gap above the text, and where the text then stays while the cards scroll: the same
+		   value, so the text doesn't move a few pixels before it settles. */
+		--content-top-gap: clamp(1.25rem, 3.5vh, 2.5rem);
 		position: relative;
 		z-index: 1;
 		display: grid;
@@ -639,7 +642,7 @@
 		justify-content: space-between;
 		align-items: start;
 		gap: 2.5rem clamp(2rem, 5vw, 5rem);
-		padding: clamp(1.25rem, 3.5vh, 2.5rem) var(--pad-x) 1.5rem;
+		padding: var(--content-top-gap) var(--pad-x) 1.5rem;
 		text-shadow: 0 1px 10px rgb(0 0 0 / 35%);
 	}
 	h1 {
@@ -698,7 +701,10 @@
 		grid-column: 1;
 		grid-row: 1;
 		position: sticky;
-		top: min(calc(var(--masthead-height) + 1.5rem), calc(100svh - var(--intro-h, 0px) - 1.5rem));
+		top: min(
+			calc(var(--masthead-height) + var(--content-top-gap)),
+			calc(100svh - var(--intro-h, 0px) - 1.5rem)
+		);
 	}
 	.cards {
 		grid-column: 2;
