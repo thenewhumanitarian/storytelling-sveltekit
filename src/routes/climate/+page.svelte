@@ -53,7 +53,7 @@
 
 	let { data, form }: PageProps = $props();
 
-	// The webinar page. After 4 December, point the card at the recording (see the card below).
+	// The webinar's event page (it took place on 4 December). If a recording is published, link to it instead.
 	const eventUrl =
 		'https://www.thenewhumanitarian.org/events/hidden-climate-costs-militarisation-and-conflict';
 	// Tammam's letter/op-ed: hidden until there is a link.
@@ -248,7 +248,7 @@
 				     webinar card straight after the text anyway). -->
 				<div class="intro-actions">
 					<a class="landing-button intro-cta" href={eventUrl} target="_blank" rel="noopener">
-						Register for the webinar
+						About the webinar
 						<svg viewBox="0 0 16 16" aria-hidden="true"
 							><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
 						>
@@ -267,7 +267,7 @@
 			</section>
 
 			<aside class="cards" aria-label="Webinar, letter and getting involved">
-				<!-- After the webinar: "Watch the webinar", "Recorded 4 December 2026", link to the recording. -->
+				<!-- The webinar has happened: both links go to its event page. If a recording is published, point them at it ("Watch the webinar"). -->
 				<div class="card">
 					<span class="kicker">Webinar · 4 December 2026, 15:00 GMT</span>
 					<span class="card-title">The hidden climate costs of militarisation and conflict</span>
@@ -275,7 +275,7 @@
 						>With Benjamin Neimark, Neta Crawford and Mohammed Usrof, moderated by Philip Kleinfeld.</span
 					>
 					<a class="landing-button card-button" href={eventUrl} target="_blank" rel="noopener"
-						>Register now</a
+						>View the event</a
 					>
 				</div>
 
