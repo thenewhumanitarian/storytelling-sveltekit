@@ -327,7 +327,7 @@
 							><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" /></svg></span
 						>
 					</a>
-					<span class="kicker">Watch the webinar · {webinar.date}</span>
+					<span class="kicker">Webinar · {webinar.date}, {webinar.time}</span>
 					<span class="card-title">{webinar.title}</span>
 					<span class="card-text">{webinar.speakers}</span>
 					<div class="card-links">
