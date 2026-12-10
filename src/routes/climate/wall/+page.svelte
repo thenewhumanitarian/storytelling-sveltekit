@@ -24,8 +24,8 @@
 	const projectPage = $derived(publicPath('/climate', page.url.hostname));
 	const launchArticleUrl =
 		'https://www.thenewhumanitarian.org/about-us/2026/12/01/climate-cost-conflict-introducing-our-new-project';
-	const eventUrl =
-		'https://www.thenewhumanitarian.org/events/hidden-climate-costs-militarisation-and-conflict';
+	// The webinar recording on TNH's YouTube channel (the event was on 4 December).
+	const recordingUrl = 'https://www.youtube.com/watch?v=dsGerhc6vNs';
 
 	type Entry = PageProps['data']['wall'][number];
 	type Visibility = 'public' | 'private';
@@ -1198,8 +1198,8 @@
 					<h1>The Climate Cost of Conflict</h1>
 					<p class="deck">War carries a climate cost that extends far beyond the battlefield.</p>
 					<div class="intro-links">
-						<a class="event-link" href={eventUrl} target="_blank" rel="noopener">
-							About the webinar
+						<a class="event-link" href={recordingUrl} target="_blank" rel="noopener">
+							Watch the webinar
 							<svg viewBox="0 0 16 16" aria-hidden="true"
 								><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
 							>
@@ -1491,7 +1491,7 @@
 				</p>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				<ul class="project-links" aria-label="Project links">
-					<li><a href={eventUrl} target="_blank" rel="noopener">About the webinar</a></li>
+					<li><a href={recordingUrl} target="_blank" rel="noopener">Watch the webinar</a></li>
 					<li>
 						<a href={launchArticleUrl} target="_blank" rel="noopener"
 							>The Climate Cost of Conflict: Introducing our new project</a

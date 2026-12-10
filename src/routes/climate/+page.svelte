@@ -15,6 +15,8 @@
 	import NewsletterSignup from './NewsletterSignup.svelte';
 	import GetInvolvedForm from './GetInvolvedForm.svelte';
 	import ReadingList from './ReadingList.svelte';
+	import WebinarVideo from './WebinarVideo.svelte';
+	import { webinar } from './event';
 	import { backdrops as photos, backdropSizes } from './backdrops';
 	import type { PageProps } from './$types';
 
@@ -53,9 +55,6 @@
 
 	let { data, form }: PageProps = $props();
 
-	// The webinar's event page (it took place on 4 December). If a recording is published, link to it instead.
-	const eventUrl =
-		'https://www.thenewhumanitarian.org/events/hidden-climate-costs-militarisation-and-conflict';
 	// Tammam's letter/op-ed: hidden until there is a link.
 	const letterUrl: string | null = null;
 	// The launch article (1 December 2026), in the card where the letter was.
@@ -116,9 +115,20 @@
 
 	// Open on load when a tip was just posted without JavaScript, so its result shows.
 	let tipsOpen = $state(untrack(() => Boolean(form)));
-	// The one panel shows the tips form or the reading list, whichever button opened it.
-	let panel = $state<'tips' | 'reading'>('tips');
+	// The one panel shows the tips form, the reading list or the webinar recording, whichever
+	// button opened it.
+	let panel = $state<'tips' | 'reading' | 'video'>('tips');
 	const showTips = () => (panel = 'tips');
+
+	// The recording plays in the panel. The links point at YouTube, so a new tab (or no
+	// JavaScript) still gets the video.
+	function watchWebinar(event: MouseEvent) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		panel = 'video';
+		tipsOpen = true;
+	}
+	const thumbnail = `https://i.ytimg.com/vi_webp/${webinar.recording.id}/maxresdefault.webp`;
 
 	// While the panel is open the page behind it doesn't scroll. Done here rather than by Bits UI,
 	// whose lock hides the scrollbar and so widens the page by its width: everything jumped sideways.
@@ -247,11 +257,17 @@
 				<!-- A second way into the webinar, under the text (wide screens; narrow ones show the
 				     webinar card straight after the text anyway). -->
 				<div class="intro-actions">
-					<a class="landing-button intro-cta" href={eventUrl} target="_blank" rel="noopener">
-						About the webinar
-						<svg viewBox="0 0 16 16" aria-hidden="true"
-							><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg
+					<a
+						class="landing-button intro-cta"
+						href={webinar.recording.url}
+						target="_blank"
+						rel="external noopener"
+						onclick={watchWebinar}
+					>
+						<svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"
+							><path d="M4.5 2.8v10.4L13 8z" /></svg
 						>
+						Watch the webinar
 					</a>
 					{#if readingListOn}
 						<Dialog.Trigger class="landing-button quiet-button" onclick={() => (panel = 'reading')}>
@@ -267,16 +283,37 @@
 			</section>
 
 			<aside class="cards" aria-label="Webinar, letter and getting involved">
-				<!-- The webinar has happened: both links go to its event page. If a recording is published, point them at it ("Watch the webinar"). -->
-				<div class="card">
-					<span class="kicker">Webinar · 4 December 2026, 15:00 GMT</span>
-					<span class="card-title">The hidden climate costs of militarisation and conflict</span>
-					<span class="card-text"
-						>With Benjamin Neimark, Neta Crawford and Mohammed Usrof, moderated by Philip Kleinfeld.</span
+				<!-- The webinar recording: the still (YouTube's own thumbnail) opens the player in the
+				     panel, so YouTube loads nothing until someone asks to watch. -->
+				<div class="card webinar">
+					<a
+						class="video-still"
+						href={webinar.recording.url}
+						target="_blank"
+						rel="external noopener"
+						onclick={watchWebinar}
+						aria-label={`Watch the webinar: ${webinar.title}`}
 					>
-					<a class="landing-button card-button" href={eventUrl} target="_blank" rel="noopener"
-						>View the event</a
-					>
+						<img src={thumbnail} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+						<span class="play" aria-hidden="true"
+							><svg viewBox="0 0 16 16"><path d="M4.5 2.8v10.4L13 8z" /></svg></span
+						>
+					</a>
+					<span class="kicker">Watch the webinar · {webinar.date}</span>
+					<span class="card-title">{webinar.title}</span>
+					<span class="card-text">{webinar.speakers}</span>
+					<div class="card-links">
+						<a
+							class="landing-button card-button"
+							href={webinar.recording.url}
+							target="_blank"
+							rel="external noopener"
+							onclick={watchWebinar}>Watch the recording</a
+						>
+						<a class="card-link" href={webinar.url} target="_blank" rel="external noopener"
+							>About the event</a
+						>
+					</div>
 				</div>
 
 				<div class="card article">
@@ -371,20 +408,32 @@
 		<!-- Scroll is locked by the effect above (keeps the scrollbar, so nothing shifts). Focus goes
 		     back to the button that opened it only after keyboard use, so a mouse close leaves no ring. -->
 		<Dialog.Content
-			class="landing-dialog"
+			class={panel === 'video' ? 'landing-dialog video-dialog' : 'landing-dialog'}
 			preventScroll={false}
 			onCloseAutoFocus={(event) => {
 				if (!keyboardClose) event.preventDefault();
 			}}
 		>
 			<Dialog.Title class="visually-hidden"
-				>{panel === 'reading' ? 'Reading list' : 'Get in touch'}</Dialog.Title
+				>{panel === 'reading'
+					? 'Reading list'
+					: panel === 'video'
+						? 'Webinar recording'
+						: 'Get in touch'}</Dialog.Title
 			>
 			<Dialog.Close class="landing-close" aria-label="Close">
 				<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" /></svg>
 			</Dialog.Close>
 			{#if panel === 'reading'}
 				<ReadingList />
+			{:else if panel === 'video'}
+				<WebinarVideo
+					id={webinar.recording.id}
+					title={webinar.title}
+					eventUrl={webinar.url}
+					date={webinar.date}
+					speakers={webinar.speakers}
+				/>
 			{:else}
 				<GetInvolvedForm stamp={data.formStamp} {form} />
 			{/if}
@@ -762,6 +811,75 @@
 		background: rgb(255 255 255 / 6%);
 		transition: filter 200ms ease;
 	}
+	/* The webinar card: the recording's still across the top, like the article's image. */
+	.video-still {
+		position: relative;
+		display: block;
+		width: calc(100% + 2.3rem);
+		margin: -1.05rem -1.15rem 0.55rem;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: rgb(255 255 255 / 6%);
+	}
+	.video-still img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.video-still .play {
+		position: absolute;
+		left: 0.75rem;
+		bottom: 0.75rem;
+		display: grid;
+		place-items: center;
+		width: 2.6rem;
+		height: 2.6rem;
+		background: var(--brand);
+		box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+	}
+	.video-still .play svg {
+		width: 1.15rem;
+		height: 1.15rem;
+		fill: #fff;
+	}
+	.video-still:hover .play {
+		background: var(--brand-hover);
+	}
+	.video-still:focus {
+		outline: none;
+	}
+	.video-still:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -4px;
+	}
+	.card-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 1.1rem;
+	}
+	.card-link {
+		margin-top: 0.5rem;
+		color: #fff;
+		font-size: 0.9rem;
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	.card-link:hover {
+		color: #9fe0c4;
+	}
+	.landing .intro-cta .play-icon {
+		width: 0.85rem;
+		height: 0.85rem;
+		fill: currentColor;
+		stroke: none;
+	}
+	.landing .intro-cta:hover .play-icon {
+		transform: none;
+	}
 	.soon .card-title,
 	.soon .card-text {
 		opacity: 0.85;
@@ -861,6 +979,21 @@
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		box-shadow: 0 30px 80px rgb(0 0 0 / 45%);
+	}
+	/* The recording: wider, dark, and the close button above the video rather than on it. */
+	:global(.landing-dialog.video-dialog) {
+		width: min(64rem, calc(100vw - 2rem), calc((100dvh - 9rem) * 16 / 9 + 0px));
+		min-width: min(20rem, calc(100vw - 2rem));
+		overflow: visible;
+	}
+	:global(.video-dialog .landing-close) {
+		top: -2.8rem;
+		right: 0;
+		background: rgb(255 255 255 / 14%);
+		color: #fff;
+	}
+	:global(.video-dialog .landing-close:hover) {
+		background: rgb(255 255 255 / 26%);
 	}
 	:global(.landing-dialog:focus),
 	:global(.landing-dialog:focus-visible) {
